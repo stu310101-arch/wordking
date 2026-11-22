@@ -534,7 +534,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -881,12 +882,15 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "偏好"
+          "偏好",
+          "偏愛",
+          "優先權"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -1317,12 +1321,16 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "追尋"
+          "追尋",
+          "探索",
+          "尋找",
+          "追求"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -1629,7 +1637,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -1862,12 +1871,14 @@
         "definitions": [
           "側面",
           "輪廓",
-          "人物簡介"
+          "人物簡介",
+          "簡介"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -3971,7 +3982,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -3987,7 +3999,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -3998,12 +4011,14 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "脈搏跳動"
+          "脈搏跳動",
+          "脈搏"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -5090,7 +5105,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -5145,7 +5161,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -5163,12 +5180,14 @@
         "partOfSpeech": "verb",
         "definitions": [
           "集合",
-          "恢復"
+          "恢復",
+          "召集"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -6748,7 +6767,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -6759,18 +6779,21 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "誓約"
+          "誓約",
+          "誓言"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "發誓"
+          "發誓",
+          "保證"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U17"
     ],
     "isWrong": false
   },
@@ -6845,12 +6868,14 @@
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "延長"
+          "延長",
+          "拖延"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -6861,12 +6886,14 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "先知"
+          "先知",
+          "預言家"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -6882,7 +6909,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -6898,7 +6926,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -6909,12 +6938,14 @@
       {
         "partOfSpeech": "adjective",
         "definitions": [
-          "破爛的"
+          "破爛的",
+          "蓬亂的"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U18"
     ],
     "isWrong": false
   },
@@ -14160,6 +14191,1287 @@
     ],
     "lessonIds": [
       "死神單字L5U16"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000765",
+    "english": "peg",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "木釘",
+          "小掛勾"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000766",
+    "english": "pension",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "養老金",
+          "退休金"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000767",
+    "english": "perceive",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "察覺",
+          "認為"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000768",
+    "english": "perception",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "洞察力",
+          "觀點",
+          "看法"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000769",
+    "english": "periodic",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "週期性的",
+          "定期的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000770",
+    "english": "periodical",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "期刊"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000771",
+    "english": "persist",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "堅持"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000772",
+    "english": "personnel",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "人員",
+          "員工",
+          "人事部"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000773",
+    "english": "perspective",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "觀點"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000774",
+    "english": "petty",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "瑣碎的",
+          "不重要的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000775",
+    "english": "phase",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "階段",
+          "時期"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "分段實行"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000776",
+    "english": "pickup",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "拾取",
+          "搭車處",
+          "增加"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000777",
+    "english": "pilgrimage",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "朝聖"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000778",
+    "english": "pipeline",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "管線"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000779",
+    "english": "pirate",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "海盜"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "盜版",
+          "剽竊"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000780",
+    "english": "piss",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "小便"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "使生氣",
+          "小便"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000781",
+    "english": "pistol",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "手槍"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000782",
+    "english": "piston",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "活塞"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000783",
+    "english": "pitcher",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "投手",
+          "壺",
+          "罐"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000784",
+    "english": "plea",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "懇求",
+          "抗辯"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000785",
+    "english": "plead",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "懇求",
+          "辯護"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000786",
+    "english": "pluck",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "採摘",
+          "拔毛"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000787",
+    "english": "plunge",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "跳入",
+          "驟降"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000788",
+    "english": "plural",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "複數形"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "複數的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000789",
+    "english": "poetic",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "詩的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000790",
+    "english": "porch",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "門廊"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000791",
+    "english": "postgraduate",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "研究生"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "研究生的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000792",
+    "english": "practitioner",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "執業醫生",
+          "執業律師"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000793",
+    "english": "preacher",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "傳教者"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000794",
+    "english": "prejudice",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "偏見"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "使……有偏見"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000795",
+    "english": "preliminary",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "初步行動"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "初步的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000796",
+    "english": "premature",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "過早的",
+          "早產的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000797",
+    "english": "premier",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "總理",
+          "首相"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "首要的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000798",
+    "english": "premium",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "保險金",
+          "津貼",
+          "獎品"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "高級的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000799",
+    "english": "prescribe",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "為...開藥",
+          "囑咐",
+          "規定"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000800",
+    "english": "prescription",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "處方"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000801",
+    "english": "presidency",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "任期",
+          "總統職位",
+          "總裁職位"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000802",
+    "english": "presidential",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "總統選舉的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U17"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000803",
+    "english": "presume",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "假設",
+          "冒昧地做……"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000804",
+    "english": "pretentious",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "自負的",
+          "虛偽的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000805",
+    "english": "prevail",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "佔優勢",
+          "戰勝",
+          "流行"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000806",
+    "english": "prevailing",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "流行的",
+          "普遍的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000807",
+    "english": "prick",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "刺",
+          "刺痛"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000808",
+    "english": "proclaim",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "宣稱",
+          "宣布",
+          "昭告"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000809",
+    "english": "prodigy",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "天才"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000810",
+    "english": "profound",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "深遠的",
+          "有深度的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000811",
+    "english": "progressive",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "進步的",
+          "逐漸的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000812",
+    "english": "projection",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "推測",
+          "預估",
+          "投射"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000813",
+    "english": "prone",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "有...傾向的",
+          "易於...的",
+          "俯臥的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000814",
+    "english": "prop",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "道具",
+          "支撐物"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "支撐",
+          "靠"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000815",
+    "english": "propaganda",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "宣傳"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000816",
+    "english": "proportion",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "比例",
+          "部分"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000817",
+    "english": "prosecution",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "起訴"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000818",
+    "english": "prospect",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "前景",
+          "希望"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000819",
+    "english": "province",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "省份"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000820",
+    "english": "provision",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "準備",
+          "供應",
+          "條款"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "向...提供糧食"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000821",
+    "english": "provoke",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "引發",
+          "激怒"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000822",
+    "english": "prudent",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "謹慎的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000823",
+    "english": "prune",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "修剪樹枝",
+          "刪除"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000824",
+    "english": "psalm",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "讚美詩",
+          "聖歌"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000825",
+    "english": "punctuation",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "標點符號"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000826",
+    "english": "quack",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "鴨叫聲",
+          "庸醫"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "呱呱叫"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000827",
+    "english": "qualify",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "使...有資格"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000828",
+    "english": "questionnaire",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "問卷"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000829",
+    "english": "racism",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "種族主義",
+          "種族歧視"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000830",
+    "english": "radiation",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "輻射",
+          "放射線"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000831",
+    "english": "radical",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "激進分子",
+          "部首"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "激進的",
+          "根本性的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000832",
+    "english": "raid",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "突襲",
+          "襲擊"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "突襲",
+          "襲擊"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000833",
+    "english": "rail",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "鐵路",
+          "欄杆"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000834",
+    "english": "ranch",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "大牧場",
+          "大農場"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000835",
+    "english": "rancher",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "農場主"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U18"
     ],
     "isWrong": false
   }
