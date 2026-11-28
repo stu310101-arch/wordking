@@ -101,7 +101,8 @@ test('subtree selection includes all descendants, shows mixed state and keeps se
     assert.equal(p.scopeInput(series).checked, true);
     p.open(series);
     p.open(u12);
-    assert.equal(p.el('practice-select-all').checked, true);
+    assert.equal(p.el('practice-select-all').checked, false);
+    assert.equal(p.el('practice-select-all').indeterminate, true, 'Inherited full selection can be independently selected');
     p.word(2, false);
     assert.equal(p.el('practice-select-all').indeterminate, true);
     assert.equal(p.el('practice-select-all').getAttribute('aria-checked'), 'mixed');
@@ -202,4 +203,64 @@ test('same-account refresh preserves valid picks, prunes hidden words, and accou
     assert.equal(p.h.run('currentPracticeFolder'), '');
     assert.ok(!p.children().includes(extra));
     assert.deepEqual(p.el('practice-breadcrumb').children.map(node => node.textContent), ['全部資料夾']);
+});
+
+test('selecting a covered child after its parent and removing the parent preserves the child', () => {
+    const p = setup();
+    p.scope(series);
+    p.open(series);
+    const inherited = p.scopeInput(u12);
+    assert.equal(inherited.checked, false);
+    assert.equal(inherited.indeterminate, true);
+    assert.equal(inherited.getAttribute('aria-checked'), 'mixed');
+    p.scope(u12);
+    assert.equal(p.scopeInput(u12).checked, true);
+    p.back();
+    p.scope(series, false);
+    assert.deepEqual(p.picks(), ['word1', 'word2', 'word7', 'word8']);
+    p.open(series);
+    assert.equal(p.scopeInput(u12).checked, true);
+    p.scope(u12, false);
+    assert.deepEqual(p.picks(), []);
+});
+
+test('two separately selected overlapping lessons retain their shared word after either lesson is removed', () => {
+    for (const [remove, expected] of [[u12, ['word2', 'word3']], [u13, ['word1', 'word2', 'word7', 'word8']]]) {
+        const p = setup();
+        p.open(series);
+        p.scope(u12);
+        p.scope(u13);
+        p.scope(remove, false);
+        assert.deepEqual(p.picks(), expected);
+    }
+});
+
+test('a manually selected word is retained after its containing folder is removed', () => {
+    const p = setup();
+    p.scope(series);
+    p.open(series);
+    p.open(u12);
+    p.word(2, false);
+    p.word(2, true);
+    p.back();
+    p.back();
+    p.scope(series, false);
+    assert.deepEqual(p.picks(), ['word2']);
+    p.all();
+    p.all(false);
+    assert.deepEqual(p.picks(), []);
+});
+
+test('select-all in an inherited child makes an independent source and survives deselecting its parent', () => {
+    const p = setup();
+    p.scope(series);
+    p.open(series);
+    p.open(u12);
+    assert.equal(p.el('practice-select-all').indeterminate, true);
+    p.all();
+    assert.equal(p.el('practice-select-all').checked, true);
+    p.back();
+    p.back();
+    p.scope(series, false);
+    assert.deepEqual(p.picks(), ['word1', 'word2', 'word7', 'word8']);
 });

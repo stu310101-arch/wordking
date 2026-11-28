@@ -2460,12 +2460,29 @@ function parseMeaning(meanings) {
 }
 function getMeaningWithPartOfSpeech(word) { return formatMeaning(word.meanings); }
 
-// Browsing and selection are independent: a word shared by folders is selected once.
+// Browsing and selection are independent. Keep each explicit source separately,
+// while the effective question pool remains a deduplicated set of word IDs.
 const selectedPracticeWordIds = new Set();
+const practiceScopeSelections = new Map();
+const individuallySelectedPracticeWordIds = new Set();
 let currentPracticeFolder = '';
 
-function resetPracticeSelection() {
+function rebuildPracticeSelection() {
     selectedPracticeWordIds.clear();
+    for (const id of individuallySelectedPracticeWordIds) selectedPracticeWordIds.add(id);
+    for (const ids of practiceScopeSelections.values()) {
+        for (const id of ids) selectedPracticeWordIds.add(id);
+    }
+}
+
+function clearPracticeSelectionSources() {
+    individuallySelectedPracticeWordIds.clear();
+    practiceScopeSelections.clear();
+    selectedPracticeWordIds.clear();
+}
+
+function resetPracticeSelection() {
+    clearPracticeSelectionSources();
     currentPracticeFolder = '';
 }
 
@@ -2485,15 +2502,60 @@ function getSelectedPracticeWords() {
 }
 
 function setPracticeWordChecked(id, checked) {
-    if (checked) selectedPracticeWordIds.add(id);
-    else selectedPracticeWordIds.delete(id);
+    if (checked) {
+        // Selecting a word directly is independent of any selected folder.
+        individuallySelectedPracticeWordIds.add(id);
+        selectedPracticeWordIds.add(id);
+    } else {
+        // Explicit word deselection applies everywhere this same word appears.
+        individuallySelectedPracticeWordIds.delete(id);
+        for (const [scope, ids] of practiceScopeSelections) {
+            ids.delete(id);
+            if (!ids.size) practiceScopeSelections.delete(scope);
+        }
+        selectedPracticeWordIds.delete(id);
+    }
 }
 
 function changePracticeScope(scope, checked) {
-    for (const word of getPracticePool(new Set([scope || 'all']))) {
-        setPracticeWordChecked(word.id, checked);
+    const key = scope || 'all';
+    if (checked) {
+        // Keep a separate snapshot of the words chosen by this scope,
+        // including words already covered by an earlier selection.
+        const ids = new Set(getPracticePool(new Set([key])).map(word => word.id));
+        if (ids.size) practiceScopeSelections.set(key, ids);
+    } else if (key === 'all') {
+        // Root "select all" also provides a genuine clear-all operation.
+        clearPracticeSelectionSources();
+    } else if (practiceScopeSelections.has(key)) {
+        // Remove only this explicit selection, not another folder's words.
+        practiceScopeSelections.delete(key);
+    } else {
+        // A scope without its own selection can still explicitly exclude its
+        // inherited/partially selected words.
+        for (const word of getPracticePool(new Set([key]))) {
+            setPracticeWordChecked(word.id, false);
+        }
     }
+    rebuildPracticeSelection();
     renderPracticeWordSelection();
+}
+
+function prunePracticeSelection(availableIds, availableScopes) {
+    for (const id of individuallySelectedPracticeWordIds) {
+        if (!availableIds.has(id)) individuallySelectedPracticeWordIds.delete(id);
+    }
+    for (const [scope, ids] of practiceScopeSelections) {
+        for (const id of ids) if (!availableIds.has(id)) ids.delete(id);
+        if (scope !== 'all' && !availableScopes.has(scope)) {
+            // Preserve still-visible picks if a selected folder disappears.
+            for (const id of ids) individuallySelectedPracticeWordIds.add(id);
+            practiceScopeSelections.delete(scope);
+        } else if (!ids.size) {
+            practiceScopeSelections.delete(scope);
+        }
+    }
+    rebuildPracticeSelection();
 }
 
 function openPracticeFolder(key = '') {
@@ -2508,9 +2570,7 @@ function openPracticeFolder(key = '') {
 function renderPracticeOptions() {
     refreshFolders();
     const availableIds = new Set(state.words.map(word => word.id));
-    for (const id of selectedPracticeWordIds) {
-        if (!availableIds.has(id)) selectedPracticeWordIds.delete(id);
-    }
+    prunePracticeSelection(availableIds, new Set(state.folderIds));
     if (currentPracticeFolder && !state.folderIds.includes(currentPracticeFolder)) currentPracticeFolder = '';
 
     const breadcrumb = document.getElementById('practice-breadcrumb');
@@ -2631,29 +2691,38 @@ function renderPracticeWordSelection() {
     updateSelectionCount();
 }
 
-function setPracticeCheckboxState(input, pool) {
+function setPracticeCheckboxState(input, pool, scope = 'all') {
     const count = pool.filter(word => selectedPracticeWordIds.has(word.id)).length;
-    input.checked = pool.length > 0 && count === pool.length;
-    input.indeterminate = count > 0 && count < pool.length;
+    const explicit = scope === 'all' || practiceScopeSelections.has(scope);
+    // An inherited full selection is mixed rather than independently checked:
+    // one click can select this folder separately even when all words are covered.
+    input.checked = explicit && pool.length > 0 && count === pool.length;
+    input.indeterminate = count > 0 && !input.checked;
     input.disabled = pool.length === 0;
     input.setAttribute('aria-checked', input.indeterminate ? 'mixed' : String(input.checked));
     return count;
+}
+
+function practiceCoverageNote(scope, count, total) {
+    return scope !== 'all' && total > 0 && count === total && !practiceScopeSelections.has(scope)
+        ? ' · 已由其他範圍涵蓋，可再勾選獨立保留' : '';
 }
 
 function updateSelectionCount() {
     const count = getSelectedPracticeWords().length;
     document.getElementById('selection-count').innerText = `合計已選 ${count} 個單字`;
     const pool = getPracticePool();
-    const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool);
-    document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字`;
+    const localScope = currentPracticeFolder || 'all';
+    const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool, localScope);
+    document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字${practiceCoverageNote(localScope, localCount, pool.length)}`;
     const container = document.getElementById('practice-scope');
     const details = container.querySelectorAll('.practice-folder-count');
     container.querySelectorAll('.practice-scope-checkbox').forEach(input => {
         const words = getPracticePool(new Set([input.value]));
-        const selected = setPracticeCheckboxState(input, words);
+        const selected = setPracticeCheckboxState(input, words, input.value);
         const childCount = state.folderIds.filter(key => state.folderParents[key] === input.value).length;
         const detail = Array.from(details).find(node => node.dataset.folderKey === input.value);
-        if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字`;
+        if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字${practiceCoverageNote(input.value, selected, words.length)}`;
     });
     document.getElementById('btn-practice-exclude-review').disabled = !pool.some(word => word.isWrong && selectedPracticeWordIds.has(word.id));
     updatePracticeStartButtons(count);

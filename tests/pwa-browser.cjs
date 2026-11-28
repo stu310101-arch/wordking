@@ -513,7 +513,20 @@ async function practiceTree(page) {
         ({ total: inputs.length, selected: inputs.filter(input => input.checked).length }));
     assert.ok(inherited.total > 0);
     assert.equal(inherited.selected, inherited.total, 'Parent selection must include descendant words');
+    const inheritedControl = page.locator('#practice-select-all');
+    assert.equal(await inheritedControl.evaluate(input => input.indeterminate), true,
+        'An inherited full child scope remains independently selectable');
+    const localSummary = await page.locator('#practice-folder-summary').innerText();
+    const childCount = Number(localSummary.match(/\/ (\d+) 個單字/)[1]);
+    await inheritedControl.check();
     await page.locator('#practice-breadcrumb button').first().click();
+    const rootScopes = page.locator('.practice-scope-checkbox');
+    const parentIndex = await rootScopes.evaluateAll((nodes, key) =>
+        nodes.findIndex(input => input.value === key), tree.route[0]);
+    assert.ok(parentIndex >= 0);
+    await rootScopes.nth(parentIndex).uncheck();
+    assert.match(await page.locator('#selection-count').innerText(),
+        new RegExp('已選 ' + childCount + ' 個'), 'Removing the parent must retain the independently chosen descendant');
     // A partly selected root is indeterminate, with checked === false. Native
     // uncheck() is then a no-op; select it fully before clearing through the UI.
     await page.locator('#practice-select-all').check();
