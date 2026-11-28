@@ -974,9 +974,9 @@ function clearPersonalSessionData() {
         practiceSelectAll.setAttribute('aria-checked', 'false');
     }
     ['category-grid', 'words-container', 'library-breadcrumb', 'library-heading', 'library-word-cards', 'library-letter-grid',
-        'move-folder-parent', 'new-folder-location', 'folder-list', 'practice-scope', 'practice-breadcrumb', 'practice-folder-heading', 'practice-folder-summary', 'practice-select-all-label', 'practice-words-heading', 'practice-word-selection', 'selection-count', 'spelling-definition-area',
+        'move-folder-parent', 'new-folder-location', 'folder-list', 'practice-scope', 'practice-breadcrumb', 'practice-folder-heading', 'practice-folder-summary', 'practice-select-all-label', 'practice-words-heading', 'practice-word-selection', 'selection-count', 'practice-exclusion-count', 'spelling-definition-area',
         'spelling-hint', 'spelling-feedback', 'spelling-review-answer', 'choice-feedback',
-        'choice-options', 'choice-question', 'result-skipped-items', 'result-folder-select',
+        'choice-options', 'choice-question', 'result-skipped-items', 'result-correct-items', 'result-stat', 'result-correct-stat', 'result-selection-summary', 'result-folder-select',
         'action-folder-name', 'confirm-title', 'confirm-desc', 'folder-selection-container',
         'word-folder-feedback', 'personal-word-actions'].forEach(id => {
         document.getElementById(id)?.replaceChildren();
@@ -2465,6 +2465,8 @@ function getMeaningWithPartOfSpeech(word) { return formatMeaning(word.meanings);
 const selectedPracticeWordIds = new Set();
 const practiceScopeSelections = new Map();
 const individuallySelectedPracticeWordIds = new Set();
+// Session-local exclusions are independent of folder selection sources.
+const excludedPracticeWordIds = new Set();
 let currentPracticeFolder = '';
 
 function rebuildPracticeSelection() {
@@ -2483,6 +2485,7 @@ function clearPracticeSelectionSources() {
 
 function resetPracticeSelection() {
     clearPracticeSelectionSources();
+    excludedPracticeWordIds.clear();
     currentPracticeFolder = '';
 }
 
@@ -2498,7 +2501,22 @@ function getPracticePool(scopes = new Set([currentPracticeFolder || 'all'])) {
 }
 
 function getSelectedPracticeWords() {
-    return state.words.filter(word => selectedPracticeWordIds.has(word.id));
+    return state.words.filter(word => selectedPracticeWordIds.has(word.id) && !excludedPracticeWordIds.has(word.id));
+}
+
+function getEligibleChoiceWords() {
+    return state.words.filter(word => !excludedPracticeWordIds.has(word.id));
+}
+
+function togglePracticeWordExcluded(id) {
+    if (excludedPracticeWordIds.has(id)) excludedPracticeWordIds.delete(id);
+    else excludedPracticeWordIds.add(id);
+    renderPracticeWordSelection();
+}
+
+function clearPracticeExclusions() {
+    excludedPracticeWordIds.clear();
+    renderPracticeWordSelection();
 }
 
 function setPracticeWordChecked(id, checked) {
@@ -2542,6 +2560,9 @@ function changePracticeScope(scope, checked) {
 }
 
 function prunePracticeSelection(availableIds, availableScopes) {
+    for (const id of excludedPracticeWordIds) {
+        if (!availableIds.has(id)) excludedPracticeWordIds.delete(id);
+    }
     for (const id of individuallySelectedPracticeWordIds) {
         if (!availableIds.has(id)) individuallySelectedPracticeWordIds.delete(id);
     }
@@ -2663,12 +2684,16 @@ function renderPracticeWordSelection() {
     }
 
     for (const word of pool) {
-        const row = document.createElement('label');
-        row.className = 'flex items-center p-2 border-b border-gray-100 last:border-0 hover:bg-white transition cursor-pointer';
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap items-center gap-2 p-2 border-b border-gray-100 last:border-0 hover:bg-white transition';
+        const label = document.createElement('label');
+        label.className = 'flex items-center flex-1 min-w-0 cursor-pointer';
+        const excluded = excludedPracticeWordIds.has(word.id);
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.className = 'practice-checkbox w-5 h-5 text-indigo-600 rounded mr-3 flex-none';
-        checkbox.checked = selectedPracticeWordIds.has(word.id);
+        checkbox.checked = !excluded && selectedPracticeWordIds.has(word.id);
+        checkbox.disabled = excluded;
         checkbox.dataset.wordId = word.id;
         checkbox.setAttribute('aria-label', `選取 ${word.english}`);
         checkbox.addEventListener('change', () => {
@@ -2685,20 +2710,31 @@ function renderPracticeWordSelection() {
         mean.className = 'block text-xs text-gray-500 break-all';
         mean.textContent = getMeaningWithPartOfSpeech(word);
         info.append(en, mean);
-        row.append(checkbox, info);
+        label.append(checkbox, info);
+        const exclude = document.createElement('button');
+        exclude.type = 'button';
+        exclude.className = 'practice-exclude-word text-xs px-3 py-2 rounded-lg flex-none ' +
+            (excluded ? 'bg-red-100 text-red-600' : 'bg-gray-100 text-gray-600');
+        exclude.dataset.wordId = word.id;
+        exclude.textContent = excluded ? '恢復入題' : '不入題';
+        exclude.setAttribute('aria-pressed', String(excluded));
+        exclude.setAttribute('aria-label', `${excluded ? '恢復入題' : '不入題'} ${word.english}`);
+        exclude.addEventListener('click', () => togglePracticeWordExcluded(word.id));
+        row.append(label, exclude);
         container.appendChild(row);
     }
     updateSelectionCount();
 }
 
 function setPracticeCheckboxState(input, pool, scope = 'all') {
-    const count = pool.filter(word => selectedPracticeWordIds.has(word.id)).length;
+    const eligible = pool.filter(word => !excludedPracticeWordIds.has(word.id));
+    const count = eligible.filter(word => selectedPracticeWordIds.has(word.id)).length;
     const explicit = scope === 'all' || practiceScopeSelections.has(scope);
     // An inherited full selection is mixed rather than independently checked:
     // one click can select this folder separately even when all words are covered.
-    input.checked = explicit && pool.length > 0 && count === pool.length;
+    input.checked = explicit && eligible.length > 0 && count === eligible.length;
     input.indeterminate = count > 0 && !input.checked;
-    input.disabled = pool.length === 0;
+    input.disabled = eligible.length === 0;
     input.setAttribute('aria-checked', input.indeterminate ? 'mixed' : String(input.checked));
     return count;
 }
@@ -2711,6 +2747,9 @@ function practiceCoverageNote(scope, count, total) {
 function updateSelectionCount() {
     const count = getSelectedPracticeWords().length;
     document.getElementById('selection-count').innerText = `合計已選 ${count} 個單字`;
+    const excludedCount = excludedPracticeWordIds.size;
+    document.getElementById('practice-exclusion-count').textContent = `本次不入題：${excludedCount} 個單字`;
+    document.getElementById('btn-practice-clear-exclusions').disabled = excludedCount === 0;
     const pool = getPracticePool();
     const localScope = currentPracticeFolder || 'all';
     const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool, localScope);
@@ -2724,7 +2763,7 @@ function updateSelectionCount() {
         const detail = Array.from(details).find(node => node.dataset.folderKey === input.value);
         if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字${practiceCoverageNote(input.value, selected, words.length)}`;
     });
-    document.getElementById('btn-practice-exclude-review').disabled = !pool.some(word => word.isWrong && selectedPracticeWordIds.has(word.id));
+    document.getElementById('btn-practice-exclude-review').disabled = !pool.some(word => word.isWrong && !excludedPracticeWordIds.has(word.id) && selectedPracticeWordIds.has(word.id));
     updatePracticeStartButtons(count);
 }
 
@@ -2763,9 +2802,9 @@ function startGame(mode) {
     }
 
     if (mode.startsWith('choice') && pool.length < 5) {
-        if (state.words.length >= 5) alert('選擇題至少需要 5 個選項，將從全部單字補足選項。');
+        if (getEligibleChoiceWords().length >= 5) alert('選擇題至少需要 5 個選項，將從未排除的單字補足選項。');
         else {
-            alert('單字總數至少需要 5 個才能進行選擇題。');
+            alert('未排除的單字至少需要 5 個才能進行選擇題，請恢復部分不入題單字或改用拼字練習。');
             return;
         }
     }
@@ -2987,12 +3026,9 @@ function loadChoiceQuestion() {
     const isEnToCh = state.game.mode === 'choice-en-ch';
     document.getElementById('choice-question').innerText = isEnToCh ? word.english : formatMeaning(word.meanings);
 
-    const options = [word];
-    const pool = state.game.currentWords.length >= 5 ? state.game.currentWords : state.words;
-    while (options.length < 5) {
-        const randomWord = pool[Math.floor(Math.random() * pool.length)];
-        if (!options.includes(randomWord)) options.push(randomWord);
-    }
+    const pool = state.game.currentWords.length >= 5 ? state.game.currentWords : getEligibleChoiceWords();
+    const candidates = pool.filter(candidate => candidate.id !== word.id && !excludedPracticeWordIds.has(candidate.id));
+    const options = [word, ...shuffleArray(candidates).slice(0, 4)];
     state.game.currentChoiceOptions = shuffleArray(options);
     renderChoiceOptions(word, state.game.currentChoiceOptions, isEnToCh);
     setGameplayInputsEnabled(true);
@@ -3226,35 +3262,77 @@ function endGame(isAborted = false) {
     document.getElementById('result-title').innerText = isAborted ? '練習已結算' : '練習完成！';
     document.getElementById('result-icon').innerText = isAborted ? '📌' : '🎉';
 
-    const wrongs = Array.from(state.game.wrongWords);
-    document.getElementById('result-stat').innerText = `錯誤/跳過：${wrongs.length} 個`;
     const newFolderInput = document.getElementById('result-new-folder-name');
     if (newFolderInput) newFolderInput.value = '';
     renderResultFolderOptions();
     renderResultWordList();
 }
 
-function renderResultWordList(selectedWordIds = null) {
-    const wrongs = Array.from(state.game.wrongWords);
-    const checkedIds = selectedWordIds || new Set(wrongs.map(getWordKey));
-    const list = document.getElementById('result-skipped-items');
-    state.game.reviewSelection = [];
-    list.replaceChildren();
-
-    if (!wrongs.length) {
-        const li = document.createElement('li');
-        li.className = 'p-4 text-center text-green-600 font-bold bg-green-50 rounded-xl';
-        li.textContent = '👏 完美！沒有錯誤單字。';
-        list.appendChild(li);
-    } else {
-        wrongs.forEach((word, idx) => {
-            const checked = checkedIds.has(getWordKey(word));
-            if (checked) state.game.reviewSelection.push(word);
-            list.appendChild(createReviewItem(word, idx, checked));
-        });
+// Keep results mutually exclusive. An incorrect first attempt (including a
+// later correct spelling), a skip, or a pending mistake remains a wrong item.
+function getResultWordGroups() {
+    const current = new Map(state.words.map(word => [getWordKey(word), word]));
+    const wrongIds = new Set(Array.from(state.game.wrongWords, getWordKey));
+    const correctIds = new Set();
+    for (const entry of state.game.answeredHistory) {
+        if (!entry?.word) continue;
+        const id = getWordKey(entry.word);
+        if (entry.result === 'correct') correctIds.add(id);
+        else if (['wrong', 'skipped', 'correct-after-wrong'].includes(entry.result)) wrongIds.add(id);
     }
+    return {
+        wrong: [...wrongIds].map(id => current.get(id)).filter(Boolean),
+        correct: [...correctIds].filter(id => !wrongIds.has(id)).map(id => current.get(id)).filter(Boolean)
+    };
+}
 
+function getSelectedResultIds() {
+    return new Set(state.game.reviewSelection.map(getWordKey));
+}
+
+function getSelectedWrongResultIds() {
+    const selected = getSelectedResultIds();
+    return new Set(getResultWordGroups().wrong.map(getWordKey).filter(id => selected.has(id)));
+}
+
+function renderResultWordList(selectedWordIds = null) {
+    const groups = getResultWordGroups();
+    const checkedIds = selectedWordIds || new Set(groups.wrong.map(getWordKey));
+    state.game.reviewSelection = [];
+    document.getElementById('result-stat').innerText = `錯誤/跳過：${groups.wrong.length} 個`;
+    document.getElementById('result-correct-stat').innerText = `答對：${groups.correct.length} 個`;
+    for (const [group, listId, emptyText] of [
+        ['correct', 'result-correct-items', '本次沒有答對的單字。'],
+        ['wrong', 'result-skipped-items', '本次沒有答錯或跳過的單字。']
+    ]) {
+        const list = document.getElementById(listId);
+        list.replaceChildren();
+        if (!groups[group].length) {
+            const li = document.createElement('li');
+            li.className = 'p-4 text-center text-gray-500';
+            li.textContent = emptyText;
+            list.appendChild(li);
+        } else {
+            groups[group].forEach((word, idx) => {
+                const checked = checkedIds.has(getWordKey(word));
+                if (checked) state.game.reviewSelection.push(word);
+                list.appendChild(createReviewItem(word, idx, checked, group));
+            });
+        }
+    }
     updateResultActionButtons();
+}
+
+function setResultGroupChecked(group, checked) {
+    const groups = getResultWordGroups();
+    const words = group === 'all' ? [...groups.correct, ...groups.wrong] : groups[group] || [];
+    const selected = getSelectedResultIds();
+    for (const word of words) {
+        const id = getWordKey(word);
+        if (checked) selected.add(id);
+        else selected.delete(id);
+    }
+    renderResultWordList(selected);
 }
 
 function canAssignWordsToFolder(key) {
@@ -3282,9 +3360,20 @@ function renderResultFolderOptions(selectedFolderId = '') {
 }
 
 function updateResultActionButtons() {
-    const hasSelection = state.game.reviewSelection.length > 0;
+    const groups = getResultWordGroups();
+    const selected = getSelectedResultIds();
+    const hasSelection = selected.size > 0;
     const saveReviewButton = document.getElementById('btn-save-review');
-    if (saveReviewButton) saveReviewButton.disabled = !hasSelection;
+    if (saveReviewButton) saveReviewButton.disabled = !getSelectedWrongResultIds().size;
+    const summary = document.getElementById('result-selection-summary');
+    if (summary) summary.textContent = `已選 ${selected.size} 個單字（答對 ${groups.correct.filter(w => selected.has(getWordKey(w))).length}／答錯 ${groups.wrong.filter(w => selected.has(getWordKey(w))).length}）`;
+    for (const [group, words] of Object.entries({ ...groups, all: [...groups.correct, ...groups.wrong] })) {
+        const count = words.filter(word => selected.has(getWordKey(word))).length;
+        const select = document.getElementById('btn-result-select-' + group);
+        const clear = document.getElementById('btn-result-clear-' + group);
+        if (select) select.disabled = count === words.length;
+        if (clear) clear.disabled = count === 0;
+    }
 
     const folderSelect = document.getElementById('result-folder-select');
     const newFolderInput = document.getElementById('result-new-folder-name');
@@ -3317,7 +3406,7 @@ function syncResultWordReferences() {
         .filter(Boolean);
 }
 
-function createReviewItem(w, idx, checked = true) {
+function createReviewItem(w, idx, checked = true, group = 'wrong') {
     const li = document.createElement('li');
     li.className = 'bg-white p-3 rounded-xl border border-gray-100 shadow-sm';
     li.dataset.wordId = getWordKey(w);
@@ -3327,11 +3416,11 @@ function createReviewItem(w, idx, checked = true) {
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
-    checkbox.id = `review-chk-${idx}`;
+    checkbox.id = `${group === 'wrong' ? 'review-chk' : 'correct-chk'}-${idx}`;
     checkbox.className = 'w-6 h-6 text-indigo-600 rounded flex-none';
     checkbox.checked = checked;
     checkbox.setAttribute('aria-label', `選取 ${w.english}`);
-    checkbox.addEventListener('change', () => toggleReviewItem(idx));
+    checkbox.addEventListener('change', () => toggleResultItem(w, checkbox.checked));
 
     const wrap = document.createElement('div');
     wrap.className = 'flex flex-col flex-1 min-w-0';
@@ -3360,28 +3449,21 @@ function createReviewItem(w, idx, checked = true) {
     return li;
 }
 
-function toggleReviewItem(idx) {
-    const wrongs = Array.from(state.game.wrongWords);
-    const word = wrongs[idx];
-    const checkbox = document.getElementById(`review-chk-${idx}`);
-    if (!checkbox || !word) return;
-
-    if (checkbox.checked) {
-        if (!state.game.reviewSelection.includes(word)) state.game.reviewSelection.push(word);
-    } else {
-        state.game.reviewSelection = state.game.reviewSelection.filter(w => w !== word);
-    }
+function toggleResultItem(word, checked) {
+    const id = getWordKey(word);
+    state.game.reviewSelection = state.game.reviewSelection.filter(w => getWordKey(w) !== id);
+    if (checked) state.game.reviewSelection.push(word);
     updateResultActionButtons();
 }
 
 async function saveReviewWords() {
     if (!requireLoginForChange()) return;
-    if (!state.game.reviewSelection.length) {
-        alert('請至少選擇一個單字。');
+    const selectedWordIds = getSelectedWrongResultIds();
+    if (!selectedWordIds.size) {
+        alert('請至少選擇一個答錯或跳過的單字。');
         return;
     }
-
-    const selectedWordIds = new Set(state.game.reviewSelection.map(getWordKey));
+    const allSelectedIds = getSelectedResultIds();
     const alreadyApplied = new Set(state.words
         .filter(word => selectedWordIds.has(getWordKey(word)) && word.isWrong)
         .map(getWordKey));
@@ -3390,7 +3472,7 @@ async function saveReviewWords() {
     });
     if (!ok) return;
     syncResultWordReferences();
-    renderResultWordList(selectedWordIds);
+    renderResultWordList(allSelectedIds);
     const count = state.words.filter(word =>
         selectedWordIds.has(getWordKey(word)) &&
         word.isWrong &&
@@ -3776,6 +3858,7 @@ function bindStaticEvents() {
     });
     document.getElementById('practice-select-all')?.addEventListener('change', event => toggleAllPracticeWords(event.target.checked));
     document.getElementById('btn-practice-exclude-review')?.addEventListener('click', excludeReviewPracticeWords);
+    document.getElementById('btn-practice-clear-exclusions')?.addEventListener('click', clearPracticeExclusions);
 
     document.querySelectorAll('#view-practice [data-start-mode]').forEach(button => {
         button.addEventListener('click', () => startGame(button.dataset.startMode));
@@ -3795,6 +3878,10 @@ function bindStaticEvents() {
     document.getElementById('btn-choice-skip')?.addEventListener('click', skipChoiceQuestion);
 
     document.getElementById('btn-save-review')?.addEventListener('click', saveReviewWords);
+    for (const group of ['correct', 'wrong', 'all']) {
+        document.getElementById('btn-result-select-' + group)?.addEventListener('click', () => setResultGroupChecked(group, true));
+        document.getElementById('btn-result-clear-' + group)?.addEventListener('click', () => setResultGroupChecked(group, false));
+    }
     document.getElementById('result-folder-select')?.addEventListener('change', handleResultFolderSelectChange);
     document.getElementById('btn-add-meaning-group')?.addEventListener('click', () => addMeaningGroup());
     document.getElementById('btn-add-word-folder')?.addEventListener('click', stageNewWordFolder);

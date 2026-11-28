@@ -16,7 +16,7 @@ function setup() {
             return element;
         };
         document.createElement = tag => watch(makeElement(tag));
-        ['practice-select-all', 'btn-practice-exclude-review', 'btn-practice-back']
+        ['practice-select-all', 'btn-practice-exclude-review', 'btn-practice-back', 'btn-practice-clear-exclusions']
             .forEach(id => watch(document.getElementById(id)));
         const startButtons = ['spelling', 'choice-en-ch', 'choice-ch-en'].map(mode => {
             const button = watch(document.getElementById('start-' + mode));
@@ -263,4 +263,46 @@ test('select-all in an inherited child makes an independent source and survives 
     p.back();
     p.scope(series, false);
     assert.deepEqual(p.picks(), ['word1', 'word2', 'word7', 'word8']);
+});
+
+test('explicit no-question exclusion survives folder reselection, is global and never leaks into distractors', () => {
+    const p = setup();
+    p.scope(series);
+    p.open(series);
+    p.open(u12);
+    const exclude = () => p.el('practice-word-selection').querySelectorAll('.practice-exclude-word')
+        .find(button => button.dataset.wordId === 'w_000002');
+    exclude().onclick();
+    assert.deepEqual(p.picks(), ['word1', 'word3', 'word7', 'word8']);
+    assert.equal(exclude().getAttribute('aria-pressed'), 'true');
+    assert.equal(p.el('practice-exclusion-count').textContent, '本次不入題：1 個單字');
+    assert.equal(p.el('practice-word-selection').querySelectorAll('.practice-checkbox').find(cb => cb.dataset.wordId === 'w_000002').disabled, true);
+    p.back();
+    p.scope(u13);
+    p.open(u13);
+    assert.deepEqual(p.shown(), [['2', false], ['3', true]]);
+    p.all();
+    assert.ok(!p.picks().includes('word2'));
+    for (const mode of ['spelling', 'choice-en-ch', 'choice-ch-en']) {
+        p.el('start-' + mode).onclick();
+        assert.ok(!p.h.run("state.game.currentWords.some(w => w.english === 'word2')"));
+        assert.ok(!p.h.run("state.game.currentChoiceOptions.some(w => w.english === 'word2')"));
+        if (mode !== 'spelling') assert.equal(p.h.run('state.game.currentChoiceOptions.length'), 5);
+    }
+    p.el('btn-practice-clear-exclusions').onclick();
+    assert.ok(p.picks().includes('word2'));
+    assert.equal(p.el('practice-exclusion-count').textContent, '本次不入題：0 個單字');
+    p.h.run("togglePracticeWordExcluded('w_000002');resetPracticeSelection();renderPracticeOptions();");
+    assert.equal(p.h.run('excludedPracticeWordIds.size'), 0);
+});
+
+test('choice mode refuses fewer than five eligible words instead of reintroducing exclusions', () => {
+    const p = setup();
+    p.all();
+    p.h.run("['w_000001','w_000002','w_000003','w_000004'].forEach(togglePracticeWordExcluded)");
+    p.el('start-choice-en-ch').onclick();
+    assert.equal(p.h.run('state.game.isFinished'), true);
+    assert.match(p.h.events.alerts.at(-1), /未排除的單字至少需要 5/);
+    p.el('start-spelling').onclick();
+    assert.equal(p.h.run('state.game.currentWords.length'), 4);
 });

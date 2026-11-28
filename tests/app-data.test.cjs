@@ -136,3 +136,17 @@ test('registered U2 is selectable as an empty course before its catalog import',
  const h=harness();assert.equal(h.run("state.folders.includes('lesson:死神單字Lv5U2')"),true);
  assert.equal(h.run("state.words.filter(w=>wordIsInFolder(w,'lesson:死神單字Lv5U2')).length"),0);
 });
+
+test('selected correct and wrong results can be added to a folder without changing review flags', async()=>{
+ const h=harness({userFolders:{results:{name:'結果'}}});
+ h.run("state.game.wrongWords=new Set([state.words[0]]);state.game.answeredHistory=[{word:state.words[0],result:'wrong'},{word:state.words[1],result:'correct'}];state.game.reviewSelection=[...state.words];document.getElementById('result-folder-select').value='folder:results';");
+ await h.run('saveResultWordsToFolder()');
+ assert.deepEqual(word(h,'w_000001').folderIds,['results']);
+ assert.deepEqual(word(h,'w_000002').folderIds,['results']);
+ assert.equal(word(h,'w_000001').isWrong,false);
+ assert.equal(word(h,'w_000002').isWrong,false);
+ await h.run('saveReviewWords()');
+ assert.equal(word(h,'w_000001').isWrong,true);
+ assert.equal(word(h,'w_000002').isWrong,false);
+ assert.equal(h.run('state.game.reviewSelection.length'),2);
+});

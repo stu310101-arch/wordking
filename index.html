@@ -16,7 +16,7 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="./assets/pwa.css?v=20261128-practice-selection-1">
+    <link rel="stylesheet" href="./assets/pwa.css?v=20261128-practice-results-1">
 
     <style>
         #app-loading {
@@ -83,8 +83,8 @@
         }
     </style>
 
-    <link rel="stylesheet" href="./assets/tailwind.css?v=20261128-practice-selection-1">
-    <link rel="stylesheet" href="./assets/styles.css?v=20261128-practice-selection-1">
+    <link rel="stylesheet" href="./assets/tailwind.css?v=20261128-practice-results-1">
+    <link rel="stylesheet" href="./assets/styles.css?v=20261128-practice-results-1">
 </head>
 <body class="bg-gray-50 min-h-screen font-sans pb-24" aria-busy="true">
 
@@ -316,7 +316,7 @@
             <div class="bg-white p-6 rounded-2xl shadow-lg border">
                 <fieldset class="mb-6 min-w-0">
                     <legend class="block font-bold text-gray-700 mb-2 text-lg">📂 選擇練習範圍</legend>
-                    <p class="text-sm text-gray-600 mb-3">點擊資料夾逐層查看，勾選方框可選取整個資料夾。可跨資料夾挑字，共用單字只出一題。</p>
+                    <p class="text-sm text-gray-600 mb-3">點擊資料夾逐層查看，勾選方框可選取整個資料夾。可跨資料夾挑字，共用單字只出一題。單字旁的「不入題」可排除本次題目及選擇題選項。</p>
                     <nav id="practice-breadcrumb" aria-label="練習資料夾路徑" class="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-3 break-all"></nav>
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <button id="btn-practice-back" type="button" class="text-sm text-gray-600 bg-gray-100 rounded-lg px-3 py-2">← 上一層</button>
@@ -336,6 +336,10 @@
                         <h4 id="practice-words-heading" class="text-sm font-bold text-gray-600 mb-2">此資料夾的單字</h4>
                         <div id="practice-word-selection" class="max-h-64 overflow-y-auto custom-scrollbar border-2 border-gray-100 rounded-xl p-2 bg-gray-50"></div>
                     </section>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+                        <span id="practice-exclusion-count" class="text-sm text-gray-600" aria-live="polite">本次不入題：0 個單字</span>
+                        <button id="btn-practice-clear-exclusions" type="button" class="text-xs bg-gray-100 text-gray-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">恢復全部不入題單字</button>
+                    </div>
                     <p id="selection-count" class="text-right text-sm font-bold text-indigo-700 mt-3" aria-live="polite">合計已選 0 個單字</p>
                 </fieldset>
 
@@ -422,17 +426,39 @@
                 <h3 class="text-2xl font-bold text-gray-800" id="result-title">練習完成！</h3>
             </div>
 
-            <div class="text-left bg-gray-50 rounded-2xl p-4 border border-gray-100 max-h-[300px] overflow-y-auto custom-scrollbar flex-1">
-                <div class="flex justify-between items-center mb-2 border-b pb-2">
-                    <span class="font-bold text-gray-600">錯誤／跳過單字</span>
+            <div class="text-left mb-3">
+                <p id="result-selection-summary" class="text-sm font-bold text-indigo-700 mb-2" aria-live="polite"></p>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <button id="btn-result-select-all" type="button" aria-label="所有結果全選" class="text-xs bg-white text-indigo-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">全選</button>
+                    <button id="btn-result-clear-all" type="button" aria-label="所有結果全取消" class="text-xs bg-white text-gray-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">全取消</button>
+                </div>
+            </div>
+            <section class="text-left bg-green-50 rounded-2xl p-4 border border-gray-100 mb-3" aria-labelledby="result-correct-heading">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2 border-b pb-2">
+                    <h4 id="result-correct-heading" class="font-bold text-green-600">答對單字</h4>
+                    <span id="result-correct-stat" class="text-xs text-green-600 font-bold"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <button id="btn-result-select-correct" type="button" aria-label="答對單字全選" class="text-xs bg-white text-indigo-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">全選</button>
+                    <button id="btn-result-clear-correct" type="button" aria-label="答對單字全取消" class="text-xs bg-white text-gray-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">全取消</button>
+                </div>
+                <ul id="result-correct-items" class="space-y-3 max-h-[300px] overflow-y-auto custom-scrollbar"></ul>
+            </section>
+            <section class="text-left bg-gray-50 rounded-2xl p-4 border border-gray-100" aria-labelledby="result-wrong-heading">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-2 border-b pb-2">
+                    <h4 id="result-wrong-heading" class="font-bold text-gray-600">答錯／跳過單字</h4>
                     <span id="result-stat" class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full font-bold"></span>
                 </div>
-                <p class="text-sm text-gray-500 mb-3">以下單字答錯或跳過：</p>
-                <ul id="result-skipped-items" class="space-y-3"></ul>
-            </div>
+                <p class="text-sm text-gray-500 mb-3">包含答錯後才改對的單字。</p>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <button id="btn-result-select-wrong" type="button" aria-label="答錯單字全選" class="text-xs bg-white text-indigo-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">全選</button>
+                    <button id="btn-result-clear-wrong" type="button" aria-label="答錯單字全取消" class="text-xs bg-white text-gray-600 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed">全取消</button>
+                </div>
+                <ul id="result-skipped-items" class="space-y-3 max-h-[300px] overflow-y-auto custom-scrollbar"></ul>
+            </section>
 
             <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100 mt-4">
-                <p class="text-sm font-bold text-indigo-900">將勾選單字加入待複習</p>
+                <p class="text-sm font-bold text-indigo-900">將勾選的答錯／跳過單字加入待複習</p>
                 <p class="text-xs text-indigo-500 mt-1 mb-3">單字原本的資料夾不會改變。</p>
                 <button id="btn-save-review" class="w-full py-3 bg-indigo-600 text-white rounded-lg font-bold text-lg shadow-md hover:bg-indigo-700 active:scale-95 transition disabled:opacity-40 disabled:cursor-not-allowed">
                     加入待複習
@@ -441,7 +467,7 @@
 
             <div class="mt-4 pt-4 border-t border-gray-200 text-left">
                 <p class="text-sm font-bold text-emerald-900">將勾選單字加入資料夾</p>
-                <p id="result-folder-help" class="text-xs text-emerald-700 mt-1 mb-3">選擇現有資料夾，或直接建立新資料夾。加入後會保留單字原有的所有資料夾與待複習狀態。</p>
+                <p id="result-folder-help" class="text-xs text-emerald-700 mt-1 mb-3">答對及答錯區勾選的單字皆可加入。選擇現有資料夾，或直接建立新資料夾。加入後會保留原有資料夾與待複習狀態。</p>
 
                 <label for="result-folder-select" class="block text-xs font-bold text-gray-600 mb-1">現有資料夾</label>
                 <select id="result-folder-select" class="w-full p-3 border-2 border-emerald-100 rounded-lg bg-white outline-none focus:border-emerald-500" aria-describedby="result-folder-help"></select>
@@ -634,10 +660,10 @@
 </div>
 
 <!-- 共用資料合併規則與主程式 -->
-<script defer src="./assets/pwa.js?v=20261128-practice-selection-1"></script>
-<script src="./assets/word-data.js?v=20261128-practice-selection-1"></script>
-<script src="./assets/migration.js?v=20261128-practice-selection-1"></script>
-<script src="./assets/persistence.js?v=20261128-practice-selection-1"></script>
-<script type="module" src="./assets/app.js?v=20261128-practice-selection-1"></script>
+<script defer src="./assets/pwa.js?v=20261128-practice-results-1"></script>
+<script src="./assets/word-data.js?v=20261128-practice-results-1"></script>
+<script src="./assets/migration.js?v=20261128-practice-results-1"></script>
+<script src="./assets/persistence.js?v=20261128-practice-results-1"></script>
+<script type="module" src="./assets/app.js?v=20261128-practice-results-1"></script>
 </body>
 </html>

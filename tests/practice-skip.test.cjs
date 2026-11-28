@@ -20,7 +20,7 @@ function setup(mode) {
             return element;
         };
         document.createElement = tag => watch(makeElement(tag));
-        ['btn-spelling-submit', 'btn-spelling-skip', 'btn-choice-skip', 'spelling-input']
+        ['btn-spelling-submit', 'btn-spelling-skip', 'btn-choice-skip', 'spelling-input', 'btn-result-select-correct', 'btn-result-clear-correct', 'btn-result-select-wrong', 'btn-result-clear-wrong', 'btn-result-select-all', 'btn-result-clear-all']
             .forEach(id => watch(document.getElementById(id)));
         const queryAll = document.querySelectorAll;
         document.querySelectorAll = selector => selector === '#choice-options button' || selector === '.choice-btn'
@@ -177,4 +177,45 @@ test('both game panels expose an explicit skip button in their static markup', (
     for (const id of ['btn-spelling-skip', 'btn-choice-skip']) {
         assert.match(html, new RegExp(`<button[^>]*id="${id}"[^>]*>[^<]*跳過此題`));
     }
+});
+
+for (const mode of ['spelling', 'choice-en-ch', 'choice-ch-en']) {
+    test(`${mode}: result sections are disjoint, independent bulk controls retain both groups`, () => {
+        const p = setup(mode);
+        p.answer(); p.advance();
+        p.skip(); p.advance();
+        p.answer(); p.advance();
+        p.h.run('quitGameAndSave()');
+        const correct = p.el('result-correct-items').children;
+        const wrong = p.el('result-skipped-items').children;
+        assert.equal(correct.length, 2);
+        assert.equal(wrong.length, 1);
+        assert.equal(p.el('result-correct-stat').innerText, '答對：2 個');
+        assert.equal(p.el('result-stat').innerText, '錯誤/跳過：1 個');
+        assert.equal(p.h.run('state.game.reviewSelection.length'), 1);
+        p.el('btn-result-select-correct').onclick();
+        assert.equal(p.h.run('state.game.reviewSelection.length'), 3);
+        p.el('btn-result-clear-wrong').onclick();
+        assert.equal(p.h.run('state.game.reviewSelection.length'), 2);
+        assert.equal(p.el('btn-save-review').disabled, true);
+        p.el('btn-result-select-wrong').onclick();
+        assert.equal(p.el('btn-save-review').disabled, false);
+        p.el('btn-result-clear-correct').onclick();
+        assert.equal(p.h.run('state.game.reviewSelection.length'), 1);
+        p.el('btn-result-select-all').onclick();
+        assert.equal(p.h.run('state.game.reviewSelection.length'), 3);
+        p.el('btn-result-clear-all').onclick();
+        assert.equal(p.h.run('state.game.reviewSelection.length'), 0);
+        assert.equal(p.el('btn-save-result-folder').disabled, true);
+    });
+}
+test('correct after a spelling mistake is only in the wrong result group; unanswered words are excluded', () => {
+    const p = setup('spelling');
+    p.el('spelling-input').value = 'not the answer';
+    p.el('btn-spelling-submit').onclick();
+    p.answer();
+    p.h.run('quitGameAndSave()');
+    assert.equal(p.h.run('getResultWordGroups().correct.length'), 0);
+    assert.equal(p.h.run('getResultWordGroups().wrong.length'), 1);
+    assert.equal(p.h.run('state.game.reviewSelection.length'), 1);
 });
