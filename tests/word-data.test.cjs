@@ -51,12 +51,13 @@ const addedLessonImports={
  paradoxically:750 parallel:290 parlor:751 particle:752 partly:753 passerby:754 pastry:271 patch:755 patent:756
  pathetic:757 patrol:758 patron:55 pawn:759 pawnshop:760 peasant:32 peck:761 pedal:762 peddler:763 pedestrian:764`,
  '死神單字L5U17': `peg:765 pension:766 perceive:767 perception:768 periodic:769 periodical:770 persist:771 personnel:772 perspective:773 pessimism:212 pessimist:213 petty:774 phase:775 pickup:776 pier:351 pilgrimage:777 pillar:272 pipeline:778 pirate:779 piss:780 pistol:781 piston:782 pitcher:783 plea:784 plead:785 pledge:352 pluck:786 plunge:787 plural:788 poetic:789 porch:790 postgraduate:791 practitioner:792 preacher:793 precaution:30 preference:50 prejudice:794 preliminary:795 premature:796 premier:797 premium:798 prescribe:799 prescription:800 presidency:801 presidential:802`,
- '死神單字L5U18': `presume:803 pretentious:804 prevail:805 prevailing:806 prick:807 proclaim:808 prodigy:809 profile:102 profound:810 progressive:811 projection:812 prolong:356 prone:813 prop:814 propaganda:815 prophecy:358 prophet:357 proportion:816 prosecution:817 prospect:818 province:819 provision:820 provoke:821 prudent:822 prune:823 psalm:824 pulse:214 punctuation:825 pyramid:359 quack:826 qualify:827 quest:73 questionnaire:828 quiver:89 racism:829 rack:275 radiation:830 radical:831 ragged:360 raid:832 rail:833 rally:276 ranch:834 rancher:835`
+ '死神單字L5U18': `presume:803 pretentious:804 prevail:805 prevailing:806 prick:807 proclaim:808 prodigy:809 profile:102 profound:810 progressive:811 projection:812 prolong:356 prone:813 prop:814 propaganda:815 prophecy:358 prophet:357 proportion:816 prosecution:817 prospect:818 province:819 provision:820 provoke:821 prudent:822 prune:823 psalm:824 pulse:214 punctuation:825 pyramid:359 quack:826 qualify:827 quest:73 questionnaire:828 quiver:89 racism:829 rack:275 radiation:830 radical:831 ragged:360 raid:832 rail:833 rally:276 ranch:834 rancher:835`,
+ '死神單字L5U19': `rascal:836 ratio:837 rational:838 rattle:362 realism:839 realm:840 rear:289 rebellion:841 recession:842 recipient:843 recite:844 recollect:845 recruit:846 reel:847 refrain:848 refuge:215 regardless:849 regime:850 rehearsal:851 rein:852 reinforce:853 removal:854 render:855 rental:856 repay:277 reproduction:857 resemblance:858 reservoir:859 residence:860 resident:861 residential:862 resort:75 resume:863 retail:864 revenue:865 reverse:866 rhetoric:867 rib:144 ridge:868 ridicule:43 ridiculous:42 righteous:869 rigid:870 rim:364`
 };
 const addedLessonWords=Object.fromEntries(Object.entries(addedLessonImports).map(([lesson,source])=>[
  lesson,source.trim().split(/\s+/).map(pair=>{const [english,number]=pair.split(':');return {english,id:`w_${number.padStart(6,'0')}`};})
 ]));
-test('expanded catalog retains all 892 historical identity mappings and frozen backups',()=>{assert.deepEqual(validateCatalogFiles(),{words:835,memberships:983,aliases:17,legacyIds:446,mappedIds:892,lessonFiles:9,frozenFiles:14});});
+test('expanded catalog retains all 892 historical identity mappings and frozen backups',()=>{assert.deepEqual(validateCatalogFiles(),{words:870,memberships:1027,aliases:17,legacyIds:446,mappedIds:892,lessonFiles:9,frozenFiles:14});});
 test('U2 imports 32 spellings with shared identities and retains all existing course memberships',()=>{
  const words=require('../data/words.json'), before=require('../migration/schema-v5-catalog.json');
  const shared={antique:'w_000157',applause:'w_000081',apt:'w_000060',asset:'w_000108',attendance:'w_000148',ballot:'w_000142',barren:'w_000322',batch:'w_000323',behalf:'w_000017'};
@@ -82,7 +83,7 @@ test('U2 imports 32 spellings with shared identities and retains all existing co
 });
 test('reviewed lessons import every spelling exactly once with stable shared and new identities',()=>{
  const words=require('../data/words.json');
- const counts={'死神單字Lv5U3':44,'死神單字Lv5U4':50,'死神單字Lv5U5':50,'死神單字L5U12':34,'死神單字L5U13':36,'死神單字L5U14':37,'死神單字L5U15':39,'死神單字L5U16':44,'死神單字L5U17':45,'死神單字L5U18':44};
+ const counts={'死神單字Lv5U3':44,'死神單字Lv5U4':50,'死神單字Lv5U5':50,'死神單字L5U12':34,'死神單字L5U13':36,'死神單字L5U14':37,'死神單字L5U15':39,'死神單字L5U16':44,'死神單字L5U17':45,'死神單字L5U18':44,'死神單字L5U19':44};
  assert.deepEqual(Object.keys(addedLessonWords),Object.keys(counts));
  for(const [lesson,expected] of Object.entries(addedLessonWords)){
   const imported=words.filter(w=>w.lessonIds.includes(lesson));
@@ -183,7 +184,7 @@ test('L5U17 and L5U18 use approved spellings/meanings and preserve 18 shared wor
  }
  assert.equal(all.filter(w=>w.lessonIds.includes('死神單字L5U17')).length,45);
  assert.equal(all.filter(w=>w.lessonIds.includes('死神單字L5U18')).length,44);
- assert.equal(all.filter(w=>Number(w.id.slice(2))>=765).length,71);
+ assert.equal(all.filter(w=>Number(w.id.slice(2))>=765&&Number(w.id.slice(2))<=835).length,71);
  assert.equal(get('rack').id,'w_000275');
  assert.ok(!get('racked'));
  assert.deepEqual(get('peg').meanings,[{partOfSpeech:'noun',definitions:['木釘','小掛勾']}]);
@@ -214,7 +215,7 @@ test('communal and commune remain distinct words with their own meanings and par
  assert.ok(commune.lessonIds.includes('死神單字Lv5U5'));
 });
 test('registered public lessons exist before import and a renamed title retains its identity',()=>{
- assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18']);
+ assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18','死神單字L5U19']);
  assert.equal(data.getPublicLessonName('死神單字Lv5 a'),'死神單字Lv5U1');
  assert.equal(data.getPublicLessonName('死神單字L5U13'),'死神單字Lv5U13');
  assert.equal(data.getPublicLessonName('死神單字L5U14'),'死神單字Lv5U14');
@@ -222,11 +223,12 @@ test('registered public lessons exist before import and a renamed title retains 
  assert.equal(data.getPublicLessonName('死神單字L5U16'),'死神單字Lv5U16');
  assert.equal(data.getPublicLessonName('死神單字L5U17'),'死神單字Lv5U17');
  assert.equal(data.getPublicLessonName('死神單字L5U18'),'死神單字Lv5U18');
+ assert.equal(data.getPublicLessonName('死神單字L5U19'),'死神單字Lv5U19');
  assert.equal(data.getPublicLessonName('死神單字L5U6'),'死神單字Lv5U6');
  assert.equal(data.getPublicLessonName('晟景Lv5U6'),'晟景Lv5U6');
  assert.equal(data.getPublicLessonName('constructor'),'constructor');
  const ids=data.getPublicLessonIds([{lessonIds:['死神單字Lv5 a','晟景Lv5U6']}]);ids.push('rogue');
- assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18']);
+ assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18','死神單字L5U19']);
 });
 test('series group existing lesson identities and legacy named private folders, separately from word membership', () => {
  const death = 'series:shishen-lv5', sheng = 'series:shengjing-lv5';
@@ -300,11 +302,27 @@ test('photo imports L5U10 and L5U11 retain complete spellings, grouped POS, and 
   }
  }
  assert.equal(assigned.size,82);
- assert.equal(words.length,835);
- assert.equal(words.reduce((sum,w)=>sum+w.lessonIds.length,0),983);
+ assert.equal(words.length,870);
+ assert.equal(words.reduce((sum,w)=>sum+w.lessonIds.length,0),1027);
  assert.deepEqual(words.find(w=>w.english==='extension').meanings,[{partOfSpeech:'noun',definitions:['延期','延長','擴大']}]);
  assert.ok(words.find(w=>w.english==='glisten').meanings.some(g=>g.partOfSpeech==='verb'&&g.definitions.includes('發光')));
  for(const english of ['extinct','fascinate','fatigue','flip','fluency','format','foul','gasp','glare','gorgeous','grant','gravity','grim','grip','gut','haul','herb','herbal']){
   assert.equal(words.filter(w=>w.english===english).length,1,`${english} preserves existing ID`);
  }
+});
+
+
+test('L5U19 imports 44 reviewed spellings, preserves nine existing IDs and confirmed meanings',()=>{
+ const all=require('../data/words.json'),get=english=>all.find(w=>w.english===english);
+ const imported=all.filter(w=>w.lessonIds.includes('死神單字L5U19'));
+ assert.equal(imported.length,44);
+ const historical=[["rattle","w_000362",["晟景Lv5U12"],[{"partOfSpeech":"noun","definitions":["嘎嘎作響的玩具"]},{"partOfSpeech":"verb","definitions":["發出嘎嘎聲","喋喋不休"]}]],["rear","w_000289",["晟景Lv5U11"],[{"partOfSpeech":"noun","definitions":["後面"]},{"partOfSpeech":"verb","definitions":["養育","飼養"]},{"partOfSpeech":"adjective","definitions":["在後面的"]}]],["refuge","w_000215",["晟景Lv5U10"],[{"partOfSpeech":"noun","definitions":["避難","避難所"]}]],["repay","w_000277",["晟景Lv5U11"],[{"partOfSpeech":"verb","definitions":["償還","報答"]}]],["resort","w_000075",["晟景Lv5U7"],[{"partOfSpeech":"noun","definitions":["訴求","勝地"]},{"partOfSpeech":"verb","definitions":["訴諸於"]}]],["rib","w_000144",["晟景Lv5U8"],[{"partOfSpeech":"noun","definitions":["肋骨"]}]],["ridicule","w_000043",["晟景Lv5U6"],[{"partOfSpeech":"noun","definitions":["嘲笑"]},{"partOfSpeech":"verb","definitions":["嘲笑"]}]],["ridiculous","w_000042",["晟景Lv5U6"],[{"partOfSpeech":"adjective","definitions":["荒謬的"]}]],["rim","w_000364",["晟景Lv5U12"],[{"partOfSpeech":"noun","definitions":["邊緣"]},{"partOfSpeech":"verb","definitions":["環繞"]}]]];
+ for(const [english,id,lessons,meanings] of historical){
+  const word=get(english);assert.equal(word.id,id,english);assert.deepEqual(word.lessonIds,[...lessons,'死神單字L5U19']);
+  for(const group of meanings)assert.deepEqual(word.meanings.find(m=>m.partOfSpeech===group.partOfSpeech).definitions.slice(0,group.definitions.length),group.definitions);
+ }
+ const fresh=imported.filter(w=>Number(w.id.slice(2))>=836&&Number(w.id.slice(2))<=870);
+ assert.equal(fresh.length,35);
+ for(const w of fresh)assert.deepEqual(w.lessonIds,['死神單字L5U19']);
+ for(const [english,meanings] of [["rattle",[{"partOfSpeech":"noun","definitions":["嘎嘎作響的玩具","咯咯聲"]},{"partOfSpeech":"verb","definitions":["發出嘎嘎聲","喋喋不休","嘎嘎作響"]}]],["recite",[{"partOfSpeech":"verb","definitions":["朗誦"]}]],["recruit",[{"partOfSpeech":"noun","definitions":["新成員"]},{"partOfSpeech":"verb","definitions":["招募"]}]],["refrain",[{"partOfSpeech":"verb","definitions":["忍耐","抑制"]}]],["reverse",[{"partOfSpeech":"noun","definitions":["相反","反轉"]},{"partOfSpeech":"verb","definitions":["反轉","推翻"]},{"partOfSpeech":"adjective","definitions":["顛倒的"]}]],["rim",[{"partOfSpeech":"noun","definitions":["邊緣"]},{"partOfSpeech":"verb","definitions":["環繞","裝飾邊於"]}]]])assert.deepEqual(get(english).meanings,meanings,english);
 });

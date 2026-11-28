@@ -741,12 +741,14 @@
       {
         "partOfSpeech": "adjective",
         "definitions": [
-          "荒謬的"
+          "荒謬的",
+          "可笑的"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -757,18 +759,21 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "嘲笑"
+          "嘲笑",
+          "戲弄"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "嘲笑"
+          "嘲笑",
+          "戲弄"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -1358,18 +1363,21 @@
         "partOfSpeech": "noun",
         "definitions": [
           "訴求",
-          "勝地"
+          "勝地",
+          "度假勝地"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "訴諸於"
+          "訴諸於",
+          "採用"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -2722,10 +2730,17 @@
         "definitions": [
           "肋骨"
         ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "調侃"
+        ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U8"
+      "晟景Lv5U8",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -4030,12 +4045,14 @@
         "partOfSpeech": "noun",
         "definitions": [
           "避難",
-          "避難所"
+          "避難所",
+          "避難處"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -5204,7 +5221,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -5432,25 +5450,29 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "後面"
+          "後面",
+          "後部"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
           "養育",
-          "飼養"
+          "飼養",
+          "撫養"
         ]
       },
       {
         "partOfSpeech": "adjective",
         "definitions": [
-          "在後面的"
+          "在後面的",
+          "後部的"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -6972,19 +6994,22 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "嘎嘎作響的玩具"
+          "嘎嘎作響的玩具",
+          "咯咯聲"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
           "發出嘎嘎聲",
-          "喋喋不休"
+          "喋喋不休",
+          "嘎嘎作響"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -7018,12 +7043,14 @@
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "環繞"
+          "環繞",
+          "裝飾邊於"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U12"
+      "晟景Lv5U12",
+      "死神單字L5U19"
     ],
     "isWrong": false
   },
@@ -15472,6 +15499,629 @@
     ],
     "lessonIds": [
       "死神單字L5U18"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000836",
+    "english": "rascal",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "淘氣鬼",
+          "無賴"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000837",
+    "english": "ratio",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "比例"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000838",
+    "english": "rational",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "理性的",
+          "合理的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000839",
+    "english": "realism",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "現實主義",
+          "寫實手法"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000840",
+    "english": "realm",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "領域",
+          "範圍",
+          "王國"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000841",
+    "english": "rebellion",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "叛亂",
+          "暴動"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000842",
+    "english": "recession",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "經濟蕭條"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000843",
+    "english": "recipient",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "接受者"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000844",
+    "english": "recite",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "朗誦"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000845",
+    "english": "recollect",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "回憶",
+          "想起"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000846",
+    "english": "recruit",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "新成員"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "招募"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000847",
+    "english": "reel",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "捲筒",
+          "卷"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000848",
+    "english": "refrain",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "忍耐",
+          "抑制"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000849",
+    "english": "regardless",
+    "meanings": [
+      {
+        "partOfSpeech": "adverb",
+        "definitions": [
+          "無論如何"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000850",
+    "english": "regime",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "政權"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000851",
+    "english": "rehearsal",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "排演"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000852",
+    "english": "rein",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "韁繩"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "控制"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000853",
+    "english": "reinforce",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "加固",
+          "增援"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000854",
+    "english": "removal",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "移除"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000855",
+    "english": "render",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "使...成為",
+          "提供",
+          "翻譯"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000856",
+    "english": "rental",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "出租",
+          "出租車/房"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000857",
+    "english": "reproduction",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "生殖",
+          "繁殖",
+          "複製品"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000858",
+    "english": "resemblance",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "相似"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000859",
+    "english": "reservoir",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "蓄水池",
+          "水庫"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000860",
+    "english": "residence",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "住宅",
+          "居住資格"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000861",
+    "english": "resident",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "居民",
+          "住院醫生"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000862",
+    "english": "residential",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "住宅的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000863",
+    "english": "resume",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "履歷表"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "重新開始",
+          "重返"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000864",
+    "english": "retail",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "零售"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "零售"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000865",
+    "english": "revenue",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "稅收",
+          "收益"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000866",
+    "english": "reverse",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "相反",
+          "反轉"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "反轉",
+          "推翻"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "顛倒的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000867",
+    "english": "rhetoric",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "言辭",
+          "空洞言論",
+          "修辭學"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000868",
+    "english": "ridge",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "山脊"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000869",
+    "english": "righteous",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "正直的",
+          "公正的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000870",
+    "english": "rigid",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "堅固的",
+          "死板的",
+          "嚴格的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U19"
     ],
     "isWrong": false
   }

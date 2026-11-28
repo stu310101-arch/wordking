@@ -53,7 +53,7 @@ flowchart TD
 
 ## Canonical word
 
-公用庫現在有 **835 筆唯一英文、983 個課程歸屬**。同一英文的大小寫變體視為同一 entity；`english.trim().toLowerCase()` 重複會被驗證拒絕。修改英文、中文或課程都不改 ID。
+公用庫現在有 **870 筆唯一英文、1027 個課程歸屬**。同一英文的大小寫變體視為同一 entity；`english.trim().toLowerCase()` 重複會被驗證拒絕。修改英文、中文或課程都不改 ID。
 
 ```json
 {
@@ -159,6 +159,12 @@ flowchart TD
 | 死神單字L5U18（presume～rancher） | 44 | 11 | 33 | `w_000803`–`w_000835` |
 
 使用者確認：`peg` 用「小掛勾」、`preacher` 用「傳教者」、`plead` 移除第三個解釋、`prejudice` 動詞改為「使……有偏見」、`preliminary` 名詞保留「初步行動」、`rack` 使用原形並沿用 `w_000275`，`presume` 修正為「冒昧地做……」。舊單字保留原 ID、原有意思及課程和 `isWrong`，只補經確認且不重複的新義項；未修改 `migration/` 凍結檔或個人 Firestore 資料。下一個未配發 ID：`w_000836`。
+
+### 2026-11-28 死神單字 L5U19 匯入
+
+依一頁手寫單字表（左欄 25 詞、右欄 19 詞）匯入 44 詞（rascal～rim）。課程 ID 為 `死神單字L5U19`，顯示名稱為 `死神單字Lv5U19`，歸入「死神單字Lv5」。35 筆新字使用 `w_000836`–`w_000870`，9 筆舊字沿用既有 ID、課程、義項及 isWrong。
+
+使用者確認 rattle 為「咯咯聲、嘎嘎作響」；recite 的「朗誦」及 recruit 的「招募」改列動詞；refrain 保留「忍耐、抑制」；reverse 最後一義為名詞「反轉」；rim 動詞為「裝飾邊於」。未變更 migration 凍結來源或個人 Firestore 資料。下一個未配發 ID：`w_000871`。
 
 ### 課程系列與私人階層
 
