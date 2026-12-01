@@ -16,7 +16,7 @@ function setup() {
             return element;
         };
         document.createElement = tag => watch(makeElement(tag));
-        ['practice-select-all', 'btn-practice-exclude-review', 'btn-practice-back', 'btn-practice-clear-exclusions']
+        ['practice-select-all', 'btn-practice-exclude-review', 'btn-practice-back', 'btn-practice-clear-exclusions', 'btn-practice-exclude-scope', 'btn-practice-restore-scope']
             .forEach(id => watch(document.getElementById(id)));
         const startButtons = ['spelling', 'choice-en-ch', 'choice-ch-en'].map(mode => {
             const button = watch(document.getElementById('start-' + mode));
@@ -305,4 +305,84 @@ test('choice mode refuses fewer than five eligible words instead of reintroducin
     assert.match(p.h.events.alerts.at(-1), /未排除的單字至少需要 5/);
     p.el('start-spelling').onclick();
     assert.equal(p.h.run('state.game.currentWords.length'), 4);
+});
+
+function folderExclusionButton(p, key, restore = false) {
+    const button = p.el('practice-scope').querySelectorAll(restore ? '.practice-restore-scope' : '.practice-exclude-scope')
+        .find(node => node.dataset.folderKey === key);
+    assert.ok(button, 'folder exclusion control exists');
+    return button;
+}
+
+test('exclude a whole folder with descendants before or after choosing it; restore only its source', () => {
+    const p = setup();
+    assert.equal(folderExclusionButton(p, empty).disabled, true);
+    p.all();
+    p.open(series);
+    folderExclusionButton(p, u12).onclick();
+    assert.deepEqual(p.picks(), ['word3', 'word4', 'word5', 'word6']);
+    assert.equal(p.el('practice-exclusion-count').textContent, '本次不入題：4 個單字');
+    assert.equal(folderExclusionButton(p, u12).disabled, true);
+    p.open(u12);
+    assert.deepEqual(p.shown(), [['1', false], ['2', false]]);
+    assert.equal(p.el('btn-practice-restore-scope').disabled, false);
+    p.open(nested);
+    assert.deepEqual(p.shown(), [['7', false]]);
+    p.open(deep);
+    assert.deepEqual(p.shown(), [['8', false]]);
+    p.back(); p.back(); p.back();
+    p.scope(u13);
+    assert.ok(!p.picks().includes('word2'));
+    folderExclusionButton(p, u12, true).onclick();
+    assert.equal(p.picks().length, 8);
+    assert.equal(p.el('practice-exclusion-count').textContent, '本次不入題：0 個單字');
+});
+
+test('independent overlapping folder exclusions and individual exclusions survive another folder restoration', () => {
+    const p = setup();
+    p.all();
+    p.open(series);
+    p.open(u12);
+    p.el('practice-word-selection').querySelectorAll('.practice-exclude-word')
+        .find(button => button.dataset.wordId === 'w_000001').onclick();
+    p.el('btn-practice-exclude-scope').onclick();
+    p.back();
+    folderExclusionButton(p, u13).onclick();
+    assert.deepEqual(p.picks(), ['word4', 'word5', 'word6']);
+    folderExclusionButton(p, u12, true).onclick();
+    assert.deepEqual(p.picks(), ['word4', 'word5', 'word6', 'word7', 'word8']);
+    folderExclusionButton(p, u13, true).onclick();
+    assert.deepEqual(p.picks(), ['word2', 'word3', 'word4', 'word5', 'word6', 'word7', 'word8']);
+    p.el('btn-practice-clear-exclusions').onclick();
+    assert.equal(p.picks().length, 8);
+});
+
+test('exclude an entire series before selecting everything; individually restore an exception', () => {
+    const p = setup();
+    folderExclusionButton(p, series).onclick();
+    p.all();
+    assert.deepEqual(p.picks(), ['word4', 'word5', 'word6']);
+    p.open(series);
+    p.open(u12);
+    p.el('practice-word-selection').querySelectorAll('.practice-exclude-word')
+        .find(button => button.dataset.wordId === 'w_000002').onclick();
+    assert.deepEqual(p.picks(), ['word2', 'word4', 'word5', 'word6']);
+    p.h.run('clearPersonalSessionData();applyUserData({snapshot: {}});renderPracticeOptions();');
+    assert.equal(p.h.run('excludedPracticeWordIds.size'), 0);
+    assert.equal(p.h.run('practiceScopeExclusions.size'), 0);
+});
+
+test('whole-folder exclusions also block choice distractors and can be restored from the current scope', () => {
+    const p = setup();
+    p.all();
+    p.open(extra);
+    p.el('btn-practice-exclude-scope').onclick();
+    for (const mode of ['spelling', 'choice-en-ch', 'choice-ch-en']) {
+        p.el('start-' + mode).onclick();
+        assert.ok(!p.h.run("state.game.currentWords.some(w => ['word4','word5'].includes(w.english))"));
+        assert.ok(!p.h.run("state.game.currentChoiceOptions.some(w => ['word4','word5'].includes(w.english))"));
+        if (mode !== 'spelling') assert.equal(p.h.run('state.game.currentChoiceOptions.length'), 5);
+    }
+    p.el('btn-practice-restore-scope').onclick();
+    assert.equal(p.picks().length, 8);
 });

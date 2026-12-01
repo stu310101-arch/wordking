@@ -2465,8 +2465,11 @@ function getMeaningWithPartOfSpeech(word) { return formatMeaning(word.meanings);
 const selectedPracticeWordIds = new Set();
 const practiceScopeSelections = new Map();
 const individuallySelectedPracticeWordIds = new Set();
-// Session-local exclusions are independent of folder selection sources.
+// Session-local exclusions are independent of selection sources. Each explicit
+// folder exclusion is also independent of other overlapping exclusion sources.
 const excludedPracticeWordIds = new Set();
+const practiceScopeExclusions = new Map();
+const individuallyExcludedPracticeWordIds = new Set();
 let currentPracticeFolder = '';
 
 function rebuildPracticeSelection() {
@@ -2485,7 +2488,7 @@ function clearPracticeSelectionSources() {
 
 function resetPracticeSelection() {
     clearPracticeSelectionSources();
-    excludedPracticeWordIds.clear();
+    clearPracticeExclusionSources();
     currentPracticeFolder = '';
 }
 
@@ -2508,14 +2511,51 @@ function getEligibleChoiceWords() {
     return state.words.filter(word => !excludedPracticeWordIds.has(word.id));
 }
 
+function rebuildPracticeExclusions() {
+    excludedPracticeWordIds.clear();
+    for (const id of individuallyExcludedPracticeWordIds) excludedPracticeWordIds.add(id);
+    for (const ids of practiceScopeExclusions.values()) {
+        for (const id of ids) excludedPracticeWordIds.add(id);
+    }
+}
+
+function clearPracticeExclusionSources() {
+    individuallyExcludedPracticeWordIds.clear();
+    practiceScopeExclusions.clear();
+    excludedPracticeWordIds.clear();
+}
+
 function togglePracticeWordExcluded(id) {
-    if (excludedPracticeWordIds.has(id)) excludedPracticeWordIds.delete(id);
-    else excludedPracticeWordIds.add(id);
+    if (excludedPracticeWordIds.has(id)) {
+        // Explicitly restoring one word creates an exception in every source.
+        individuallyExcludedPracticeWordIds.delete(id);
+        for (const [scope, ids] of practiceScopeExclusions) {
+            ids.delete(id);
+            if (!ids.size) practiceScopeExclusions.delete(scope);
+        }
+    } else {
+        individuallyExcludedPracticeWordIds.add(id);
+    }
+    rebuildPracticeExclusions();
+    renderPracticeWordSelection();
+}
+
+function setPracticeScopeExcluded(scope, excluded) {
+    const key = scope || 'all';
+    if (excluded) {
+        const ids = new Set(getPracticePool(new Set([key])).map(word => word.id));
+        if (ids.size) practiceScopeExclusions.set(key, ids);
+    } else {
+        // Removing a folder exclusion must not remove independently excluded
+        // words, or words excluded via another overlapping folder.
+        practiceScopeExclusions.delete(key);
+    }
+    rebuildPracticeExclusions();
     renderPracticeWordSelection();
 }
 
 function clearPracticeExclusions() {
-    excludedPracticeWordIds.clear();
+    clearPracticeExclusionSources();
     renderPracticeWordSelection();
 }
 
@@ -2560,9 +2600,20 @@ function changePracticeScope(scope, checked) {
 }
 
 function prunePracticeSelection(availableIds, availableScopes) {
-    for (const id of excludedPracticeWordIds) {
-        if (!availableIds.has(id)) excludedPracticeWordIds.delete(id);
+    for (const id of individuallyExcludedPracticeWordIds) {
+        if (!availableIds.has(id)) individuallyExcludedPracticeWordIds.delete(id);
     }
+    for (const [scope, ids] of practiceScopeExclusions) {
+        for (const id of ids) if (!availableIds.has(id)) ids.delete(id);
+        if (scope !== 'all' && !availableScopes.has(scope)) {
+            // Keep still-visible exclusions if their original folder disappears.
+            for (const id of ids) individuallyExcludedPracticeWordIds.add(id);
+            practiceScopeExclusions.delete(scope);
+        } else if (!ids.size) {
+            practiceScopeExclusions.delete(scope);
+        }
+    }
+    rebuildPracticeExclusions();
     for (const id of individuallySelectedPracticeWordIds) {
         if (!availableIds.has(id)) individuallySelectedPracticeWordIds.delete(id);
     }
@@ -2626,7 +2677,9 @@ function renderPracticeOptions() {
     for (const scope of children) {
         const name = getFolderDisplayName(scope);
         const row = document.createElement('div');
-        row.className = 'flex items-center gap-2 rounded-xl border border-indigo-100 bg-white p-2';
+        row.className = 'flex flex-col gap-2 rounded-xl border border-indigo-100 bg-white p-2';
+        const mainRow = document.createElement('div');
+        mainRow.className = 'flex items-center gap-2';
         const label = document.createElement('label');
         label.className = 'flex items-center justify-center flex-none w-10 h-10 cursor-pointer';
         const checkbox = document.createElement('input');
@@ -2657,7 +2710,21 @@ function renderPracticeOptions() {
         arrow.textContent = '›';
         arrow.setAttribute('aria-hidden', 'true');
         open.append(info, arrow);
-        row.append(label, open);
+        mainRow.append(label, open);
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap justify-end gap-2';
+        for (const excluded of [true, false]) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = (excluded ? 'practice-exclude-scope text-red-600' : 'practice-restore-scope text-gray-600') +
+                ' text-xs bg-gray-100 px-3 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed';
+            button.dataset.folderKey = scope;
+            button.textContent = excluded ? '整個資料夾不入題' : '取消整批排除';
+            button.setAttribute('aria-label', `${name}：${button.textContent}`);
+            button.addEventListener('click', () => setPracticeScopeExcluded(scope, excluded));
+            actions.appendChild(button);
+        }
+        row.append(mainRow, actions);
         container.appendChild(row);
     }
     renderPracticeWordSelection();
@@ -2744,6 +2811,18 @@ function practiceCoverageNote(scope, count, total) {
         ? ' · 已由其他範圍涵蓋，可再勾選獨立保留' : '';
 }
 
+function updatePracticeExclusionControls(scope, pool, excludeButton, restoreButton) {
+    const own = practiceScopeExclusions.get(scope || 'all');
+    const excludedCount = pool.filter(word => excludedPracticeWordIds.has(word.id)).length;
+    if (excludeButton) excludeButton.disabled = !pool.length || pool.every(word => own?.has(word.id));
+    if (restoreButton) restoreButton.disabled = !own?.size;
+    return excludedCount;
+}
+
+function practiceExclusionNote(count) {
+    return count ? ` · 不入題 ${count} 個` : '';
+}
+
 function updateSelectionCount() {
     const count = getSelectedPracticeWords().length;
     document.getElementById('selection-count').innerText = `合計已選 ${count} 個單字`;
@@ -2753,15 +2832,22 @@ function updateSelectionCount() {
     const pool = getPracticePool();
     const localScope = currentPracticeFolder || 'all';
     const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool, localScope);
-    document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字${practiceCoverageNote(localScope, localCount, pool.length)}`;
+    const localExcluded = updatePracticeExclusionControls(localScope, pool,
+        document.getElementById('btn-practice-exclude-scope'), document.getElementById('btn-practice-restore-scope'));
+    document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字${practiceCoverageNote(localScope, localCount, pool.length)}${practiceExclusionNote(localExcluded)}`;
     const container = document.getElementById('practice-scope');
     const details = container.querySelectorAll('.practice-folder-count');
+    const excludeButtons = Array.from(container.querySelectorAll('.practice-exclude-scope'));
+    const restoreButtons = Array.from(container.querySelectorAll('.practice-restore-scope'));
     container.querySelectorAll('.practice-scope-checkbox').forEach(input => {
         const words = getPracticePool(new Set([input.value]));
         const selected = setPracticeCheckboxState(input, words, input.value);
+        const excluded = updatePracticeExclusionControls(input.value, words,
+            excludeButtons.find(button => button.dataset.folderKey === input.value),
+            restoreButtons.find(button => button.dataset.folderKey === input.value));
         const childCount = state.folderIds.filter(key => state.folderParents[key] === input.value).length;
         const detail = Array.from(details).find(node => node.dataset.folderKey === input.value);
-        if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字${practiceCoverageNote(input.value, selected, words.length)}`;
+        if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字${practiceCoverageNote(input.value, selected, words.length)}${practiceExclusionNote(excluded)}`;
     });
     document.getElementById('btn-practice-exclude-review').disabled = !pool.some(word => word.isWrong && !excludedPracticeWordIds.has(word.id) && selectedPracticeWordIds.has(word.id));
     updatePracticeStartButtons(count);
@@ -3859,6 +3945,8 @@ function bindStaticEvents() {
     document.getElementById('practice-select-all')?.addEventListener('change', event => toggleAllPracticeWords(event.target.checked));
     document.getElementById('btn-practice-exclude-review')?.addEventListener('click', excludeReviewPracticeWords);
     document.getElementById('btn-practice-clear-exclusions')?.addEventListener('click', clearPracticeExclusions);
+    document.getElementById('btn-practice-exclude-scope')?.addEventListener('click', () => setPracticeScopeExcluded(currentPracticeFolder, true));
+    document.getElementById('btn-practice-restore-scope')?.addEventListener('click', () => setPracticeScopeExcluded(currentPracticeFolder, false));
 
     document.querySelectorAll('#view-practice [data-start-mode]').forEach(button => {
         button.addEventListener('click', () => startGame(button.dataset.startMode));
