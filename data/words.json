@@ -295,12 +295,14 @@
       {
         "partOfSpeech": "adjective",
         "definitions": [
-          "唯一的"
+          "唯一的",
+          "單獨的"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -423,19 +425,22 @@
         "partOfSpeech": "noun",
         "definitions": [
           "掃描",
-          "瀏覽"
+          "瀏覽",
+          "粗略看"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
           "掃描",
-          "瀏覽"
+          "瀏覽",
+          "粗略看"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -730,7 +735,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U6"
+      "晟景Lv5U6",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -1181,18 +1187,21 @@
         "partOfSpeech": "noun",
         "definitions": [
           "一巴掌",
-          "侮辱"
+          "侮辱",
+          "打耳光"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "搧巴掌"
+          "搧巴掌",
+          "打耳光"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -1490,18 +1499,21 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "馬鞍"
+          "馬鞍",
+          "座墊"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "為馬上鞍"
+          "為馬上鞍",
+          "裝上馬鞍"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -1534,18 +1546,21 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "砰然關上"
+          "砰然關上",
+          "砰的一聲"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "砰然關上"
+          "砰然關上",
+          "猛地關上"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -1623,7 +1638,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -1788,19 +1804,23 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "碎片"
+          "碎片",
+          "碎屑",
+          "廢料"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
           "廢除",
-          "廢棄"
+          "廢棄",
+          "報廢"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U7"
+      "晟景Lv5U7",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -2149,7 +2169,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U8"
+      "晟景Lv5U8",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -4096,14 +4117,16 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "對手"
+          "對手",
+          "競爭者"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
           "匹敵",
-          "與...競爭"
+          "與...競爭",
+          "與……匹敵"
         ]
       },
       {
@@ -4115,7 +4138,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -4131,7 +4155,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -4147,7 +4172,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U10"
+      "晟景Lv5U10",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -5234,12 +5260,16 @@
         "partOfSpeech": "noun",
         "definitions": [
           "棍子",
-          "桿子"
+          "桿子",
+          "竿",
+          "桿",
+          "棍棒"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -5255,7 +5285,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -5274,12 +5305,15 @@
         "partOfSpeech": "verb",
         "definitions": [
           "潛行",
-          "鬼祟而行"
+          "鬼祟而行",
+          "偷帶",
+          "告密"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -7067,12 +7101,14 @@
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "撕開"
+          "撕開",
+          "撕"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7094,7 +7130,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7106,7 +7143,8 @@
         "partOfSpeech": "noun",
         "definitions": [
           "氣味",
-          "線索"
+          "線索",
+          "香味"
         ]
       },
       {
@@ -7117,7 +7155,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7137,12 +7176,14 @@
         "definitions": [
           "攀爬",
           "爭奪",
-          "炒"
+          "炒",
+          "倉促做"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7154,12 +7195,15 @@
         "partOfSpeech": "noun",
         "definitions": [
           "餐廳服務生",
-          "網路伺服器"
+          "網路伺服器",
+          "服務生",
+          "伺服器"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7170,7 +7214,8 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "盾"
+          "盾",
+          "盾牌"
         ]
       },
       {
@@ -7181,7 +7226,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7219,7 +7265,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -7231,12 +7278,14 @@
         "partOfSpeech": "noun",
         "definitions": [
           "骷髏",
-          "骨架"
+          "骨架",
+          "骨骼"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -7247,12 +7296,14 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "頭蓋骨"
+          "頭蓋骨",
+          "頭骨"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -7264,7 +7315,9 @@
         "partOfSpeech": "noun",
         "definitions": [
           "吸氣聲",
-          "對...嗤之以鼻"
+          "對...嗤之以鼻",
+          "聞",
+          "吸氣"
         ]
       },
       {
@@ -7272,12 +7325,15 @@
         "definitions": [
           "吸入",
           "對...嗤之以鼻",
-          "探聽"
+          "探聽",
+          "聞",
+          "吸氣"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -7293,7 +7349,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -7306,10 +7363,17 @@
         "definitions": [
           "海綿"
         ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "用海綿擦"
+        ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U21"
     ],
     "isWrong": false
   },
@@ -7820,12 +7884,16 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "期間"
+          "期間",
+          "講習會",
+          "開會",
+          "一段時間"
         ]
       }
     ],
     "lessonIds": [
-      "晟景Lv5U13"
+      "晟景Lv5U13",
+      "死神單字L5U20"
     ],
     "isWrong": false
   },
@@ -16122,6 +16190,1196 @@
     ],
     "lessonIds": [
       "死神單字L5U19"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000871",
+    "english": "riot",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "暴動"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "暴動"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000872",
+    "english": "ritual",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "儀式",
+          "例行公事"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000873",
+    "english": "robin",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "知更鳥"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000874",
+    "english": "rumble",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "隆隆聲"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "隆隆響"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000875",
+    "english": "rustle",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "沙沙聲"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "沙沙作響"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000876",
+    "english": "saint",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "聖人"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000877",
+    "english": "saloon",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "酒館"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000878",
+    "english": "scar",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "傷疤"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "留疤"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000879",
+    "english": "scenario",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "設想",
+          "場景"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000880",
+    "english": "scheme",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "詭計",
+          "方案",
+          "計畫"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "密謀",
+          "策畫"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000881",
+    "english": "scope",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "範圍"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000882",
+    "english": "scrabble",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "拼字遊戲"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "翻找"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000883",
+    "english": "script",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "底稿",
+          "劇本",
+          "字跡"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000884",
+    "english": "segment",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "部分",
+          "段"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "分割"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000885",
+    "english": "seminar",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "研討會",
+          "講座"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000886",
+    "english": "senator",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "參議員"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000887",
+    "english": "sensation",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "感覺",
+          "轟動",
+          "感動"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000888",
+    "english": "sensational",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "轟動的",
+          "絕妙的",
+          "出眾的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000889",
+    "english": "sensitivity",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "靈敏度",
+          "敏感性"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000890",
+    "english": "sentiment",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "意見",
+          "觀點",
+          "情緒"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000891",
+    "english": "sentimental",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "多愁善感的",
+          "感情用事的",
+          "感性的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000892",
+    "english": "sequence",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "順序",
+          "一連串"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000893",
+    "english": "series",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "系列"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000894",
+    "english": "setting",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "環境",
+          "位置",
+          "背景"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000895",
+    "english": "shatter",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "破滅",
+          "打碎",
+          "使粉碎"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000896",
+    "english": "shed",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "棚子",
+          "小屋"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "去除",
+          "脫落"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000897",
+    "english": "sheer",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "完全的",
+          "純粹的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000898",
+    "english": "sheriff",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "警長"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000899",
+    "english": "shortage",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "短缺"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000900",
+    "english": "shrewd",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "精明的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000901",
+    "english": "shrine",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "聖壇",
+          "聖地"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000902",
+    "english": "shrug",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "聳肩"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "聳肩"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U20"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000903",
+    "english": "shudder",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "寒顫",
+          "不寒而慄"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000904",
+    "english": "shuttle",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "接駁車",
+          "區間車"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "短程運送"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000905",
+    "english": "siege",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "圍攻"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000906",
+    "english": "silkworm",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "蠶"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000907",
+    "english": "simmer",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "燉",
+          "內心充滿某種情緒"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000908",
+    "english": "sinister",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "邪惡的",
+          "陰險的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000909",
+    "english": "slavery",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "奴隸制"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000910",
+    "english": "slot",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "投幣孔",
+          "時段"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000911",
+    "english": "smash",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "轟動的事物"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "破壞"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000912",
+    "english": "smog",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "不好的霧"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000913",
+    "english": "snarl",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "低吼",
+          "咆哮"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000914",
+    "english": "snatch",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "抓住",
+          "奪取"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "抓住",
+          "奪取"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000915",
+    "english": "snort",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "鼻息"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "嗤之以鼻"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000916",
+    "english": "soar",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "急升",
+          "飛漲",
+          "翱翔"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000917",
+    "english": "sob",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "啜泣"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "啜泣"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000918",
+    "english": "soften",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "軟化",
+          "變弱"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000919",
+    "english": "solely",
+    "meanings": [
+      {
+        "partOfSpeech": "adverb",
+        "definitions": [
+          "唯一地",
+          "單獨地",
+          "僅有地",
+          "只是"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000920",
+    "english": "sophisticated",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "世故的",
+          "圓滑的",
+          "精密的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000921",
+    "english": "sophomore",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "二年級生"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000922",
+    "english": "souvenir",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "紀念品"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000923",
+    "english": "sovereignty",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "主權"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000924",
+    "english": "spacious",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "寬敞的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000925",
+    "english": "specialist",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "專家"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000926",
+    "english": "specialize",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "專攻"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000927",
+    "english": "specialty",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "專業",
+          "特產"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000928",
+    "english": "specify",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "具體說明",
+          "明確指出"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000929",
+    "english": "specimen",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "標本",
+          "樣本"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000930",
+    "english": "spectacles",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "眼鏡"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000931",
+    "english": "spectacular",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "壯觀的",
+          "極好的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000932",
+    "english": "spectator",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "觀眾"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000933",
+    "english": "spectrum",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "光譜",
+          "範圍"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000934",
+    "english": "speculate",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "猜測",
+          "推測"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000935",
+    "english": "sperm",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "精子"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000936",
+    "english": "sphere",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "球體",
+          "領域"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "死神單字L5U21"
     ],
     "isWrong": false
   }
