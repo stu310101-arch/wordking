@@ -38,7 +38,11 @@ test('folder search includes public series, visible lessons, and distinct privat
     const keys = query => Array.from(h.run(`findLibrarySearchMatches(${JSON.stringify(query)}).map(r => r.folderId)`));
     assert.deepEqual(keys('ＬＶ５Ｕ１２'), ['lesson:死神單字L5U12']);
     assert.equal(keys('死神單字Lv5')[0], 'series:shishen-lv5');
-    assert.deepEqual(keys('Lv5U2'), []);
+    // Hidden U2 itself must not appear; later visible lessons may share its prefix.
+    const u2Matches = keys('Lv5U2');
+    assert.ok(!u2Matches.includes('lesson:死神單字Lv5U2'));
+    assert.ok(u2Matches.includes('lesson:死神單字L5U20'));
+    assert.ok(u2Matches.includes('lesson:死神單字L5U21'));
     assert.deepEqual(new Set(keys('考')), new Set(['folder:left', 'folder:right']));
     const paths = Array.from(h.run("findLibrarySearchMatches('考').map(r => r.path)"));
     assert.deepEqual(new Set(paths), new Set(['學校 / 小考', '自習 / 小考']));
