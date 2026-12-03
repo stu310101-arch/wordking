@@ -10551,7 +10551,7 @@
       {
         "partOfSpeech": "noun",
         "definitions": [
-          "奇遇",
+          "壯舉",
           "事蹟"
         ]
       },
@@ -17620,7 +17620,6 @@
         "partOfSpeech": "noun",
         "definitions": [
           "命令",
-          "景色",
           "精通"
         ]
       },
@@ -17628,7 +17627,9 @@
         "partOfSpeech": "verb",
         "definitions": [
           "命令",
-          "精通"
+          "精通",
+          "俯瞰",
+          "眺望"
         ]
       }
     ],
