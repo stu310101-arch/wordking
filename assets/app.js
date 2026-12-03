@@ -208,6 +208,8 @@ const state = {
         answeredHistory: [],
         viewingHistoryIndex: null,
         currentChoiceOptions: [],
+        polysemyQuestion: null,
+        polysemySelected: new Set(),
         currentHadMistake: false,
         spellingDrafts: {}
     },
@@ -538,6 +540,8 @@ function clearPracticeSession() {
     state.game.answeredHistory = [];
     state.game.viewingHistoryIndex = null;
     state.game.currentChoiceOptions = [];
+    state.game.polysemyQuestion = null;
+    state.game.polysemySelected = new Set();
     state.game.currentHadMistake = false;
     state.game.spellingDrafts = {};
 }
@@ -976,7 +980,7 @@ function clearPersonalSessionData() {
     ['category-grid', 'words-container', 'library-breadcrumb', 'library-heading', 'library-word-cards', 'library-letter-grid',
         'move-folder-parent', 'new-folder-location', 'folder-list', 'practice-scope', 'practice-breadcrumb', 'practice-folder-heading', 'practice-folder-summary', 'practice-select-all-label', 'practice-words-heading', 'practice-word-selection', 'selection-count', 'practice-exclusion-count', 'spelling-definition-area',
         'spelling-hint', 'spelling-feedback', 'spelling-review-answer', 'choice-feedback',
-        'choice-options', 'choice-question', 'result-skipped-items', 'result-correct-items', 'result-stat', 'result-correct-stat', 'result-selection-summary', 'result-folder-select',
+        'choice-options', 'choice-question', 'polysemy-question-type', 'polysemy-practice-summary', 'result-skipped-items', 'result-correct-items', 'result-stat', 'result-correct-stat', 'result-selection-summary', 'result-folder-select',
         'action-folder-name', 'confirm-title', 'confirm-desc', 'folder-selection-container',
         'word-folder-feedback', 'personal-word-actions'].forEach(id => {
         document.getElementById(id)?.replaceChildren();
@@ -1943,6 +1947,8 @@ function purgeDeletedWordReferences(deletedWordKeys) {
     state.game.answeredHistory = state.game.answeredHistory.filter(entry => entry && keepWord(entry.word));
     state.game.viewingHistoryIndex = null;
     state.game.currentChoiceOptions = [];
+    state.game.polysemyQuestion = null;
+    state.game.polysemySelected = new Set();
     state.game.spellingDrafts = {};
     if (!state.game.currentWords.length) state.game.index = 0;
     else state.game.index = Math.min(state.game.index, state.game.currentWords.length - 1);
@@ -2854,11 +2860,14 @@ function updateSelectionCount() {
 }
 
 function updatePracticeStartButtons(selectedCount) {
-    const disabled = selectedCount <= 0;
+    const polysemyCount = getPolysemyWords().length;
     document.querySelectorAll('#view-practice [data-start-mode]').forEach(button => {
+        const disabled = button.dataset.startMode === 'choice-polysemy' ? polysemyCount === 0 : selectedCount <= 0;
         button.disabled = disabled;
         button.setAttribute('aria-disabled', String(disabled));
     });
+    const hint = document.getElementById('polysemy-practice-summary');
+    if (hint) hint.textContent = polysemyCount ? `自動使用「一字多義」資料夾：${polysemyCount} 個單字（已扣除不入題）` : '「一字多義」資料夾目前沒有可出題的單字。';
 }
 
 function toggleAllPracticeWords(checked) {
@@ -2882,12 +2891,16 @@ function shuffleArray(items) {
 }
 
 function startGame(mode) {
-    const pool = getSelectedPracticeWords();
+    const pool = mode === 'choice-polysemy' ? getPolysemyWords() : getSelectedPracticeWords();
     if (!pool.length) {
         return;
     }
 
-    if (mode.startsWith('choice') && pool.length < 5) {
+    if (mode === 'choice-polysemy' && getEligibleChoiceWords().length < 5) {
+        alert('一字多義測驗需要至少 5 個未排除的單字作為選項。');
+        return;
+    }
+    if (mode.startsWith('choice') && mode !== 'choice-polysemy' && pool.length < 5) {
         if (getEligibleChoiceWords().length >= 5) alert('選擇題至少需要 5 個選項，將從未排除的單字補足選項。');
         else {
             alert('未排除的單字至少需要 5 個才能進行選擇題，請恢復部分不入題單字或改用拼字練習。');
@@ -2905,6 +2918,8 @@ function startGame(mode) {
     state.game.answeredHistory = [];
     state.game.viewingHistoryIndex = null;
     state.game.currentChoiceOptions = [];
+    state.game.polysemyQuestion = null;
+    state.game.polysemySelected = new Set();
     state.game.currentHadMistake = false;
     state.game.spellingDrafts = {};
 
@@ -2950,6 +2965,8 @@ function setGameplayInputsEnabled(enabled) {
     document.querySelectorAll('#choice-options button').forEach(btn => {
         btn.disabled = !enabled;
     });
+    const submit = document.getElementById('btn-polysemy-submit');
+    if (submit) submit.disabled = !enabled || !state.game.polysemySelected.size;
 }
 
 function setProgressForIndex(prefix, index, total, isReview = false) {
@@ -3075,6 +3092,7 @@ function skipSpellingWord() {
 
 function skipChoiceQuestion() {
     if (!state.game.mode.startsWith('choice') || !canAnswerCurrentQuestion()) return;
+    if (state.game.mode === 'choice-polysemy') { finishPolysemyQuestion(true); return; }
     const word = getCurrentWord();
     const isEnToCh = state.game.mode === 'choice-en-ch';
     const options = state.game.currentChoiceOptions;
@@ -3098,6 +3116,156 @@ function skipChoiceQuestion() {
     scheduleGameAdvance(1500);
 }
 
+// The named public lesson is the automatic quiz source. Manual practice picks
+// are not changed; explicit session-wide exclusions still apply.
+function getPolysemyWords() {
+    return getPracticePool(new Set(['lesson:一字多義']))
+        .filter(word => !excludedPracticeWordIds.has(word.id) && getPolysemyMeanings(word).length);
+}
+
+function getPolysemyMeanings(word) {
+    const meanings = new Map();
+    for (const group of word.meanings || []) {
+        for (const definition of group.definitions || []) {
+            const text = definition.trim();
+            if (!text) continue;
+            const key = text.normalize('NFKC').replace(/\s+/g, '');
+            if (!meanings.has(key)) meanings.set(key, { key, text });
+        }
+    }
+    return [...meanings.values()];
+}
+
+function samplePolysemyQuestion(word, preferredPool, fallbackPool, random = Math.random) {
+    // A new independent draw of both direction and subset size for every word.
+    const shuffle = items => {
+        const result = [...items];
+        for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+    };
+    const all = getPolysemyMeanings(word);
+    if (!all.length) return null;
+    const direction = random() < 0.5 ? 'ch-en' : 'en-ch';
+    const picked = shuffle(all).slice(0, 1 + Math.floor(random() * all.length));
+    const allKeys = new Set(all.map(m => m.key));
+    const candidates = [...new Map([...preferredPool, ...fallbackPool]
+        .filter(w => w.id !== word.id).map(w => [w.id, w])).values()];
+    const preferredIds = new Set(preferredPool.map(w => w.id));
+    const ranked = items => [...shuffle(items.filter(w => preferredIds.has(w.id))),
+        ...shuffle(items.filter(w => !preferredIds.has(w.id)))];
+    if (direction === 'ch-en') {
+        // Do not offer another English word that also matches every shown clue.
+        const distractors = ranked(candidates.filter(other => {
+            const keys = new Set(getPolysemyMeanings(other).map(m => m.key));
+            return !picked.every(m => keys.has(m.key));
+        })).slice(0, 4);
+        if (distractors.length === 4) {
+            return { direction, prompt: picked.map(m => m.text).join('；'), multiple: false,
+                options: shuffle([{text: word.english, isCorrect: true},
+                    ...distractors.map(w => ({text: w.english, isCorrect: false}))]) };
+        }
+    }
+    // English-to-Chinese: draw distractors only from meanings which are NOT
+    // valid meanings of this word, even if a valid meaning wasn't sampled.
+    const falseMeanings = new Map();
+    for (const other of ranked(candidates)) {
+        for (const meaning of shuffle(getPolysemyMeanings(other))) {
+            if (!allKeys.has(meaning.key) && !falseMeanings.has(meaning.key)) falseMeanings.set(meaning.key, meaning);
+        }
+    }
+    const distractors = [...falseMeanings.values()].slice(0, Math.max(2, 5 - picked.length));
+    return { direction: 'en-ch', prompt: word.english, multiple: picked.length > 1,
+        options: shuffle([...picked.map(m => ({text: m.text, isCorrect: true})),
+            ...distractors.map(m => ({text: m.text, isCorrect: false}))]) };
+}
+
+function setPolysemyChrome(question = null, history = false) {
+    const label = document.getElementById('polysemy-question-type');
+    const submit = document.getElementById('btn-polysemy-submit');
+    setElementVisible(label, !!question);
+    setElementVisible(submit, !!question && question.multiple && !history);
+    if (question && label) label.textContent = question.direction === 'ch-en'
+        ? '一字多義｜中選英・單選'
+        : question.multiple ? '一字多義｜英選中・多選（選出所有正確選項）' : '一字多義｜英選中・單選';
+    else if (label) label.textContent = '';
+    if (submit) submit.disabled = true;
+}
+
+function renderPolysemyQuestion() {
+    const word = getCurrentWord();
+    if (!word) return;
+    // Keep the generated question and in-progress selection when browsing history.
+    if (!state.game.polysemyQuestion) {
+        state.game.polysemyQuestion = samplePolysemyQuestion(word, state.game.currentWords, getEligibleChoiceWords());
+        state.game.polysemySelected = new Set();
+    }
+    const question = state.game.polysemyQuestion;
+    if (!question) { endGame(true); return; }
+    setProgressForIndex('choice', state.game.index, state.game.currentWords.length);
+    document.getElementById('choice-question').innerText = question.prompt;
+    document.getElementById('choice-feedback').innerText = '';
+    setPolysemyChrome(question);
+    const container = document.getElementById('choice-options');
+    container.replaceChildren();
+    question.options.forEach((option, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn w-full bg-white border-2 border-indigo-100 text-gray-700 font-bold py-4 rounded-xl text-lg shadow-sm hover:border-indigo-300';
+        const paint = () => {
+            const selected = state.game.polysemySelected.has(i);
+            btn.innerText = (question.multiple ? (selected ? '☑ ' : '☐ ') : '') + option.text;
+            if (question.multiple) btn.setAttribute('aria-pressed', String(selected));
+        };
+        paint();
+        btn.addEventListener('click', () => {
+            if (!canAnswerCurrentQuestion() || state.game.polysemyQuestion !== question || getCurrentWord() !== word) return;
+            if (!question.multiple) {
+                state.game.polysemySelected = new Set([i]);
+                finishPolysemyQuestion();
+                return;
+            }
+            if (state.game.polysemySelected.has(i)) state.game.polysemySelected.delete(i);
+            else state.game.polysemySelected.add(i);
+            paint();
+            document.getElementById('btn-polysemy-submit').disabled = !state.game.polysemySelected.size;
+        });
+        container.appendChild(btn);
+    });
+    setGameplayInputsEnabled(true);
+    updateHistoryControls();
+}
+
+function finishPolysemyQuestion(skipped = false) {
+    if (state.game.mode !== 'choice-polysemy' || !canAnswerCurrentQuestion()) return;
+    const word = getCurrentWord(), question = state.game.polysemyQuestion;
+    if (!question || (!skipped && !state.game.polysemySelected.size)) return;
+    const selected = state.game.polysemySelected;
+    const correct = !skipped && question.options.every((option, i) => option.isCorrect === selected.has(i));
+    const answer = question.options.filter(o => o.isCorrect).map(o => o.text).join('；');
+    const result = skipped ? 'skipped' : correct ? 'correct' : 'wrong';
+    if (!correct) state.game.wrongWords.add(word);
+    setGameplayInputsEnabled(false);
+    document.querySelectorAll('#choice-options button').forEach((button, i) => {
+        const option = question.options[i];
+        if (!option) return;
+        if (option.isCorrect) button.classList.add('choice-correct');
+        else if (selected.has(i)) button.classList.add('choice-wrong');
+    });
+    const feedback = document.getElementById('choice-feedback');
+    feedback.className = correct ? 'mt-4 text-green-500 font-bold' : skipped ? 'mt-4 text-orange-500 font-bold' : 'mt-4 text-red-500 font-bold';
+    feedback.innerText = (skipped ? '已跳過' : correct ? '答對了！' : '答錯了') + '，答案：' + answer;
+    const record = createAnswerRecord({word, result,
+        userAnswer: question.options.filter((_, i) => selected.has(i)).map(o => o.text).join('；'),
+        choices: question.options.map((o, i) => ({...o, isSelected: selected.has(i)}))});
+    record.correctAnswer = answer;
+    record.polysemy = {prompt: question.prompt, direction: question.direction, multiple: question.multiple};
+    recordAnsweredQuestion(record);
+    scheduleGameAdvance(correct ? 800 : 1500);
+}
+
 function loadChoiceQuestion() {
     const word = getCurrentWord();
     const total = state.game.currentWords.length;
@@ -3106,6 +3274,8 @@ function loadChoiceQuestion() {
         return;
     }
     state.game.viewingHistoryIndex = null;
+    if (state.game.mode === 'choice-polysemy') { renderPolysemyQuestion(); return; }
+    setPolysemyChrome();
     setProgressForIndex('choice', state.game.index, total);
     document.getElementById('choice-feedback').innerText = '';
 
@@ -3213,7 +3383,8 @@ function showHistoryEntry(entryIndex) {
         showView('game-choice');
         setProgressForIndex('choice', entry.index, state.game.currentWords.length, true);
         const isEnToCh = entry.mode === 'choice-en-ch';
-        document.getElementById('choice-question').innerText = isEnToCh
+        setPolysemyChrome(entry.polysemy || null, true);
+        document.getElementById('choice-question').innerText = entry.polysemy ? entry.polysemy.prompt : isEnToCh
             ? entry.word.english
             : formatMeaning(entry.word.meanings);
         const container = document.getElementById('choice-options');
@@ -3223,7 +3394,7 @@ function showHistoryEntry(entryIndex) {
             btn.type = 'button';
             btn.disabled = true;
             btn.className = 'choice-btn w-full bg-white border-2 border-indigo-100 text-gray-700 font-bold py-4 rounded-xl text-lg shadow-sm';
-            btn.innerText = choice.text;
+            btn.innerText = (entry.polysemy?.multiple ? (choice.isSelected ? '☑ ' : '☐ ') : '') + choice.text;
             if (choice.isCorrect) btn.classList.add('choice-correct');
             if (choice.isSelected && !choice.isCorrect) btn.classList.add('choice-wrong');
             container.appendChild(btn);
@@ -3259,6 +3430,8 @@ function showCurrentQuestion() {
         return;
     }
     showView('game-choice');
+    if (state.game.mode === 'choice-polysemy') { renderPolysemyQuestion(); return; }
+    setPolysemyChrome();
     const word = getCurrentWord();
     if (!state.game.currentChoiceOptions.length) {
         loadChoiceQuestion();
@@ -3319,6 +3492,8 @@ function nextQuestion() {
     if (state.game.isFinished) return;
     const viewingHistory = isReviewingHistory();
     state.game.currentChoiceOptions = [];
+    state.game.polysemyQuestion = null;
+    state.game.polysemySelected = new Set();
     state.game.currentHadMistake = false;
     state.game.index++;
     if (state.game.index < state.game.currentWords.length) {
@@ -3964,6 +4139,7 @@ function bindStaticEvents() {
     document.getElementById('btn-spelling-submit')?.addEventListener('click', checkSpellingAnswer);
     document.getElementById('btn-spelling-skip')?.addEventListener('click', skipSpellingWord);
     document.getElementById('btn-choice-skip')?.addEventListener('click', skipChoiceQuestion);
+    document.getElementById('btn-polysemy-submit')?.addEventListener('click', () => finishPolysemyQuestion());
 
     document.getElementById('btn-save-review')?.addEventListener('click', saveReviewWords);
     for (const group of ['correct', 'wrong', 'all']) {

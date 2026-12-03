@@ -20,7 +20,7 @@ function setup(mode) {
             return element;
         };
         document.createElement = tag => watch(makeElement(tag));
-        ['btn-spelling-submit', 'btn-spelling-skip', 'btn-choice-skip', 'spelling-input', 'btn-result-select-correct', 'btn-result-clear-correct', 'btn-result-select-wrong', 'btn-result-clear-wrong', 'btn-result-select-all', 'btn-result-clear-all']
+        ['btn-spelling-submit', 'btn-spelling-skip', 'btn-choice-skip', 'btn-polysemy-submit', 'spelling-input', 'btn-result-select-correct', 'btn-result-clear-correct', 'btn-result-select-wrong', 'btn-result-clear-wrong', 'btn-result-select-all', 'btn-result-clear-all']
             .forEach(id => watch(document.getElementById(id)));
         const queryAll = document.querySelectorAll;
         document.querySelectorAll = selector => selector === '#choice-options button' || selector === '.choice-btn'
@@ -30,7 +30,7 @@ function setup(mode) {
         for (const prefix of ['spelling', 'choice']) document.getElementById(prefix + '-progress-bar').style = {};
         bindStaticEvents();
         publicCatalog = wordData.normalizeCatalog(['apple', 'banana', 'cherry', 'dragon', 'eagle'].map((english, i) => ({
-            id: 'w_00000' + (i + 1), english, meanings: M('義' + i), lessonIds: ['測試課程']
+            id: 'w_00000' + (i + 1), english, meanings: M('義' + i), lessonIds: ['測試課程', '一字多義']
         })));
         applyUserData({snapshot: {}});
         renderPracticeOptions();
@@ -218,4 +218,81 @@ test('correct after a spelling mistake is only in the wrong result group; unansw
     assert.equal(p.h.run('getResultWordGroups().correct.length'), 0);
     assert.equal(p.h.run('getResultWordGroups().wrong.length'), 1);
     assert.equal(p.h.run('state.game.reviewSelection.length'), 1);
+});
+
+test('polysemy generator draws both directions and every subset size independently, without ambiguous distractors', () => {
+    const p = setup('choice-polysemy');
+    p.h.run(`
+        const target = {id:'target',english:'target',meanings:M('甲；乙；丙')};
+        const other = {id:'other',english:'other',meanings:M('甲；乙；丙')};
+        const candidates = [target,other,...state.words];
+        const observed = { 'ch-en': new Set(), 'en-ch': new Set() };
+        let seed=31;
+        const seeded = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+        for(let i=0;i<300;i++){
+            const q=samplePolysemyQuestion(target,candidates,candidates,seeded);
+            const count=q.direction==='ch-en'?q.prompt.split('；').length:q.options.filter(o=>o.isCorrect).length;
+            observed[q.direction].add(count);
+            if(q.direction==='ch-en'&&(q.options.length!==5||q.options.some(o=>o.text==='other'))) throw Error('Ambiguous English distractor');
+            if(q.direction==='en-ch'&&q.options.some(o=>!o.isCorrect&&['甲','乙','丙'].includes(o.text))) throw Error('Valid meaning marked incorrect');
+            if(q.multiple!==(q.direction==='en-ch'&&count>1)) throw Error('Multi-select flag wrong');
+        }
+        if(Object.values(observed).some(s=>s.size!==3))throw Error('Missing random subset size or direction');
+    `);
+});
+
+test('polysemy quiz uses its own folder and exclusion mask, not manual practice selection', () => {
+    const p = setup('choice-polysemy');
+    p.h.run(`
+        clearPracticeSelectionSources();
+        publicCatalog = wordData.normalizeCatalog([
+            ...publicCatalog.map(w=>({...w,lessonIds:['一字多義']})),
+            {id:'w_000006',english:'unrelated',meanings:M('額外'),lessonIds:['別的課程']}
+        ]);
+        applyUserData({snapshot:{}});
+        togglePracticeWordExcluded('w_000002');
+        startGame('choice-polysemy');
+    `);
+    assert.equal(p.h.run('state.game.currentWords.length'),4);
+    assert.equal(p.h.run("state.game.currentWords.some(w=>['banana','unrelated'].includes(w.english))"),false);
+    assert.equal(p.h.run("state.game.polysemyQuestion.options.some(o=>o.text==='banana'||o.text==='義1')"),false);
+    assert.equal(p.h.run('getSelectedPracticeWords().length'),0);
+});
+
+test('polysemy multiselect requires an exact set and preserves selection and prompt while reviewing history', () => {
+    const p = setup('choice-polysemy');
+    p.h.run(`
+        state.game.polysemyQuestion={direction:'en-ch',prompt:getCurrentWord().english,multiple:true,options:[
+            {text:'甲',isCorrect:true},{text:'乙',isCorrect:true},{text:'錯',isCorrect:false}
+        ]};
+        renderPolysemyQuestion();
+    `);
+    assert.equal(p.el('polysemy-question-type').textContent.includes('多選'),true);
+    p.el('choice-options').children[0].onclick();
+    assert.equal(p.h.run('state.game.answeredHistory.length'),0);
+    p.el('choice-options').children[1].onclick();
+    p.el('btn-polysemy-submit').onclick();
+    assert.equal(p.record(0).result,'correct');
+    p.advance();
+    p.h.run(`
+        state.game.polysemyQuestion={direction:'en-ch',prompt:'保留題目',multiple:true,options:[
+            {text:'甲',isCorrect:true},{text:'乙',isCorrect:true},{text:'錯',isCorrect:false}
+        ]};
+        renderPolysemyQuestion();
+    `);
+    p.el('choice-options').children[0].onclick();
+    p.h.run('navigateHistory("prev");navigateHistory("current");');
+    assert.equal(p.el('choice-question').innerText,'保留題目');
+    assert.equal(p.el('choice-options').children[0].getAttribute('aria-pressed'),'true');
+    p.el('choice-options').children[2].onclick();
+    p.el('btn-polysemy-submit').onclick();
+    assert.equal(p.record(1).result,'wrong');
+    assert.equal(p.h.run('state.game.wrongWords.size'),1);
+    p.advance();
+    p.skip();
+    assert.equal(p.record(2).result,'skipped');
+    p.advance();
+    p.h.run('quitGameAndSave()');
+    assert.equal(p.h.run('getResultWordGroups().correct.length'),1);
+    assert.equal(p.h.run('getResultWordGroups().wrong.length'),2);
 });

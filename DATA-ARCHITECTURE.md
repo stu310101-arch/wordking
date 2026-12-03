@@ -332,3 +332,7 @@ rules runner 使用 Java 21+ 與官方 Firestore Emulator；可透過 `WORDKING_
 `npm run preview` 在 loopback 4173 提供原始網站；`npm run preview:demo` 在 4175 使用原始網站資產，僅將 Firebase import 替換成瀏覽器內隔離 fixture。測試工具列提供 A / B / 訪客、故障與恢復網路。fixture 使用 sessionStorage，不會連真實 Google 帳號或 Firestore，頁面對外預覽也沒有私人帳號資料。伺服器白名單不公開 `.git`、設定、tests 或工作區其他檔案。
 
 桌面 1366×900 與手機 390×844 用真實瀏覽器驗證。Google OAuth 的正式登入 popup 與正式帳號的 migration 不在 fixture 測試的證明範圍；發布後須以授權測試帳號確認。詳細實測紀錄見 `tests/BROWSER-QA.md`。
+
+### 一字多義測驗
+
+專屬練習模式 `choice-polysemy` 自動選取公用 `lesson:一字多義` 資料夾範圍內有義項的單字，不依賴也不改動一般練習勾選，仍遵守本次不入題集合。每回打亂單字，每題獨立抽方向與 1～全部不重複義項；中選英提供五個英文選項，排除也能符合所有提示的干擾字。英選中抽出正確義項與非該字任何既有義項的干擾選項，顯示單選／多選，多選須完整選對才算答對。優先從同資料夾取得干擾選項，不足時使用未排除的其他字；無法組成五個不歧義英文選項時改用英選中。題目、選項與未送出的多選暫存於當次練習，返回歷史不重抽。共用跳過、答題歷史、答對／答錯結算及資料夾儲存流程。
