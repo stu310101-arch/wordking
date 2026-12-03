@@ -244,7 +244,8 @@ test('series group existing lesson identities and legacy named private folders, 
  const names = { 'folder:f6': '死神單字L5U6', 'folder:f7': '死神單字Lv5U7', 'folder:f8': '晟景Lv5U8', 'folder:f9': '自選單字' };
  const visible = [death, sheng, ...lessonIds.map(id => 'lesson:' + id), ...Object.keys(names)];
  const parents = data.getFolderParents(visible, {}, key => names[key]);
- for (const id of lessonIds) assert.equal(parents['lesson:' + id], id.startsWith('死神單字') ? death : sheng, id);
+ for (const id of lessonIds) assert.equal(parents['lesson:' + id], id.startsWith('死神單字') ? death : id.startsWith('晟景') ? sheng : '', id);
+ assert.equal(parents['lesson:一字多義'], '', 'Polysemy is an independent root folder');
  assert.deepEqual([parents[death], parents[sheng], ...Object.keys(names).map(key => parents[key])], ['', '', death, death, sheng, '']);
 });
 test('personal moves survive reload, preserve explicit root, and skip unavailable ancestor folders', () => {

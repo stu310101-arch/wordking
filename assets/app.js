@@ -3238,6 +3238,12 @@ function renderPolysemyQuestion() {
     updateHistoryControls();
 }
 
+function markPolysemyChoice(button, isCorrect, isSelected) {
+    // Both missed correct choices and incorrectly selected choices are errors.
+    if (isCorrect && isSelected) button.classList.add('choice-correct');
+    else if (isCorrect || isSelected) button.classList.add('choice-wrong');
+}
+
 function finishPolysemyQuestion(skipped = false) {
     if (state.game.mode !== 'choice-polysemy' || !canAnswerCurrentQuestion()) return;
     const word = getCurrentWord(), question = state.game.polysemyQuestion;
@@ -3251,8 +3257,7 @@ function finishPolysemyQuestion(skipped = false) {
     document.querySelectorAll('#choice-options button').forEach((button, i) => {
         const option = question.options[i];
         if (!option) return;
-        if (option.isCorrect) button.classList.add('choice-correct');
-        else if (selected.has(i)) button.classList.add('choice-wrong');
+        markPolysemyChoice(button, option.isCorrect, selected.has(i));
     });
     const feedback = document.getElementById('choice-feedback');
     feedback.className = correct ? 'mt-4 text-green-500 font-bold' : skipped ? 'mt-4 text-orange-500 font-bold' : 'mt-4 text-red-500 font-bold';
@@ -3395,8 +3400,12 @@ function showHistoryEntry(entryIndex) {
             btn.disabled = true;
             btn.className = 'choice-btn w-full bg-white border-2 border-indigo-100 text-gray-700 font-bold py-4 rounded-xl text-lg shadow-sm';
             btn.innerText = (entry.polysemy?.multiple ? (choice.isSelected ? '☑ ' : '☐ ') : '') + choice.text;
-            if (choice.isCorrect) btn.classList.add('choice-correct');
-            if (choice.isSelected && !choice.isCorrect) btn.classList.add('choice-wrong');
+            if (entry.polysemy) {
+                markPolysemyChoice(btn, choice.isCorrect, choice.isSelected);
+            } else {
+                if (choice.isCorrect) btn.classList.add('choice-correct');
+                if (choice.isSelected && !choice.isCorrect) btn.classList.add('choice-wrong');
+            }
             container.appendChild(btn);
         });
         document.getElementById('choice-feedback').className = 'mt-4 text-gray-500 font-bold';

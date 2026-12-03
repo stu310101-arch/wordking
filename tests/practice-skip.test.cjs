@@ -296,3 +296,41 @@ test('polysemy multiselect requires an exact set and preserves selection and pro
     assert.equal(p.h.run('getResultWordGroups().correct.length'),1);
     assert.equal(p.h.run('getResultWordGroups().wrong.length'),2);
 });
+
+
+test('polysemy marks omitted correct choices and selected wrong choices red in feedback and history, and scores exact matches only', () => {
+    const p = setup('choice-polysemy');
+    const questions = [[0,2],[0],[0,1,2],[0,1]];
+    const expected = [
+        ['choice-correct','choice-wrong','choice-wrong',''],
+        ['choice-correct','choice-wrong','',''],
+        ['choice-correct','choice-correct','choice-wrong',''],
+        ['choice-correct','choice-correct','','']
+    ];
+    const checkColors = colors => {
+        p.el('choice-options').children.forEach((button,i) => {
+            assert.equal(button.classList.contains('choice-correct'), colors[i] === 'choice-correct');
+            assert.equal(button.classList.contains('choice-wrong'), colors[i] === 'choice-wrong');
+        });
+    };
+    questions.forEach((selected,index) => {
+        p.h.run(`
+            state.game.polysemyQuestion={direction:'en-ch',prompt:getCurrentWord().english,multiple:true,options:[
+                {text:'甲',isCorrect:true},{text:'乙',isCorrect:true},
+                {text:'錯一',isCorrect:false},{text:'錯二',isCorrect:false}
+            ]};
+            renderPolysemyQuestion();
+        `);
+        selected.forEach(i=>p.el('choice-options').children[i].onclick());
+        p.el('btn-polysemy-submit').onclick();
+        assert.equal(p.record(index).result,index===3?'correct':'wrong');
+        checkColors(expected[index]);
+        p.advance();
+        p.h.run('navigateHistory("prev")');
+        checkColors(expected[index]);
+        p.h.run('navigateHistory("current")');
+    });
+    p.h.run('quitGameAndSave()');
+    assert.equal(p.h.run('getResultWordGroups().correct.length'),1);
+    assert.equal(p.h.run('getResultWordGroups().wrong.length'),3);
+});
