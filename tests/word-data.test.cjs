@@ -54,12 +54,13 @@ const addedLessonImports={
  '死神單字L5U18': `presume:803 pretentious:804 prevail:805 prevailing:806 prick:807 proclaim:808 prodigy:809 profile:102 profound:810 progressive:811 projection:812 prolong:356 prone:813 prop:814 propaganda:815 prophecy:358 prophet:357 proportion:816 prosecution:817 prospect:818 province:819 provision:820 provoke:821 prudent:822 prune:823 psalm:824 pulse:214 punctuation:825 pyramid:359 quack:826 qualify:827 quest:73 questionnaire:828 quiver:89 racism:829 rack:275 radiation:830 radical:831 ragged:360 raid:832 rail:833 rally:276 ranch:834 rancher:835`,
  '死神單字L5U19': `rascal:836 ratio:837 rational:838 rattle:362 realism:839 realm:840 rear:289 rebellion:841 recession:842 recipient:843 recite:844 recollect:845 recruit:846 reel:847 refrain:848 refuge:215 regardless:849 regime:850 rehearsal:851 rein:852 reinforce:853 removal:854 render:855 rental:856 repay:277 reproduction:857 resemblance:858 reservoir:859 residence:860 resident:861 residential:862 resort:75 resume:863 retail:864 revenue:865 reverse:866 rhetoric:867 rib:144 ridge:868 ridicule:43 ridiculous:42 righteous:869 rigid:870 rim:364`,
  '死神單字L5U20': `riot:871 rip:365 ritual:872 rival:218 robin:873 rod:278 rumble:874 rustle:875 saddle:82 saint:876 salmon:366 saloon:877 sandal:279 scan:25 scandal:219 scar:878 scenario:879 scent:367 scheme:880 scope:881 scrabble:882 scramble:368 scrap:97 script:883 segment:884 seminar:885 senator:886 sensation:887 sensational:888 sensitivity:889 sentiment:890 sentimental:891 sequence:892 series:893 server:369 session:403 setting:894 shatter:895 shed:896 sheer:897 sheriff:898 shield:370 shiver:88 shortage:899 shove:372 shrewd:900 shrine:901 shrug:902`,
- '死神單字L5U21': `shudder:903 shuttle:904 siege:905 silkworm:906 simmer:907 sinister:908 skeleton:373 skull:374 slam:84 slap:65 slavery:909 slot:910 smash:911 smog:912 snarl:913 snatch:914 sneak:280 sniff:375 snort:915 soak:115 soar:916 sob:917 sober:41 soften:918 sole:18 solely:919 sophisticated:920 sophomore:921 souvenir:922 sovereignty:923 sow:220 spacious:924 specialist:925 specialize:926 specialty:927 specify:928 specimen:929 spectacles:930 spectacular:931 spectator:932 spectrum:933 speculate:934 sperm:935 sphere:936 spine:376 sponge:377`
+ '死神單字L5U21': `shudder:903 shuttle:904 siege:905 silkworm:906 simmer:907 sinister:908 skeleton:373 skull:374 slam:84 slap:65 slavery:909 slot:910 smash:911 smog:912 snarl:913 snatch:914 sneak:280 sniff:375 snort:915 soak:115 soar:916 sob:917 sober:41 soften:918 sole:18 solely:919 sophisticated:920 sophomore:921 souvenir:922 sovereignty:923 sow:220 spacious:924 specialist:925 specialize:926 specialty:927 specify:928 specimen:929 spectacles:930 spectacular:931 spectator:932 spectrum:933 speculate:934 sperm:935 sphere:936 spine:376 sponge:377`,
+ '一字多義': `discharge:937 bearing:938 gravity:197 capacity:939 fashion:940 harbor:941 entertain:942 dismiss:943 subscribe:944 exploit:553 avenue:945 channel:946 administer:947 command:948 contract:949 acute:419 blunt:950 delicate:951 intimate:952 radical:831 provision:820 sanction:953 strain:308 appetite:954 graduate:955 assume:956 remote:957 tentative:958 toll:959`
 };
 const addedLessonWords=Object.fromEntries(Object.entries(addedLessonImports).map(([lesson,source])=>[
  lesson,source.trim().split(/\s+/).map(pair=>{const [english,number]=pair.split(':');return {english,id:`w_${number.padStart(6,'0')}`};})
 ]));
-test('expanded catalog retains all 892 historical identity mappings and frozen backups',()=>{assert.deepEqual(validateCatalogFiles(),{words:936,memberships:1121,aliases:17,legacyIds:446,mappedIds:892,lessonFiles:9,frozenFiles:14});});
+test('expanded catalog retains all 892 historical identity mappings and frozen backups',()=>{assert.deepEqual(validateCatalogFiles(),{words:959,memberships:1150,aliases:17,legacyIds:446,mappedIds:892,lessonFiles:9,frozenFiles:14});});
 test('U2 imports 32 spellings with shared identities and retains all existing course memberships',()=>{
  const words=require('../data/words.json'), before=require('../migration/schema-v5-catalog.json');
  const shared={antique:'w_000157',applause:'w_000081',apt:'w_000060',asset:'w_000108',attendance:'w_000148',ballot:'w_000142',barren:'w_000322',batch:'w_000323',behalf:'w_000017'};
@@ -72,7 +73,7 @@ test('U2 imports 32 spellings with shared identities and retains all existing co
   const photo10=new Set(['extinct','fascinate','fatigue','flip','fluency','format','foul','gasp']);
   const photo11=new Set(['glare','gorgeous','grant','gravity','grim','grip','gut','haul','herb','herbal']);
   const photoLessons=[...(photo10.has(old.english)?['死神單字L5U10']:[]),...(photo11.has(old.english)?['死神單字L5U11']:[])];
-  assert.deepEqual(word.lessonIds,[...old.lessonIds,...(Object.hasOwn(shared,old.english)?['死神單字Lv5U2']:[]),...addedLessons,...photoLessons]);
+  assert.deepEqual(word.lessonIds,[...old.lessonIds,...(Object.hasOwn(shared,old.english)?['死神單字Lv5U2']:[]),...addedLessons.filter(lesson=>lesson!=='一字多義'),...photoLessons,...addedLessons.filter(lesson=>lesson==='一字多義')]);
   assert.equal(word.isWrong,old.isWrong);
  }
  for(const [english,id] of Object.entries(shared))assert.equal(u2.find(w=>w.english===english).id,id);
@@ -85,7 +86,7 @@ test('U2 imports 32 spellings with shared identities and retains all existing co
 });
 test('reviewed lessons import every spelling exactly once with stable shared and new identities',()=>{
  const words=require('../data/words.json');
- const counts={'死神單字Lv5U3':44,'死神單字Lv5U4':50,'死神單字Lv5U5':50,'死神單字L5U12':34,'死神單字L5U13':36,'死神單字L5U14':37,'死神單字L5U15':39,'死神單字L5U16':44,'死神單字L5U17':45,'死神單字L5U18':44,'死神單字L5U19':44,'死神單字L5U20':48,'死神單字L5U21':46};
+ const counts={'死神單字Lv5U3':44,'死神單字Lv5U4':50,'死神單字Lv5U5':50,'死神單字L5U12':34,'死神單字L5U13':36,'死神單字L5U14':37,'死神單字L5U15':39,'死神單字L5U16':44,'死神單字L5U17':45,'死神單字L5U18':44,'死神單字L5U19':44,'死神單字L5U20':48,'死神單字L5U21':46,'一字多義':29};
  assert.deepEqual(Object.keys(addedLessonWords),Object.keys(counts));
  for(const [lesson,expected] of Object.entries(addedLessonWords)){
   const imported=words.filter(w=>w.lessonIds.includes(lesson));
@@ -217,7 +218,7 @@ test('communal and commune remain distinct words with their own meanings and par
  assert.ok(commune.lessonIds.includes('死神單字Lv5U5'));
 });
 test('registered public lessons exist before import and a renamed title retains its identity',()=>{
- assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18','死神單字L5U19','死神單字L5U20','死神單字L5U21']);
+ assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18','死神單字L5U19','死神單字L5U20','死神單字L5U21','一字多義']);
  assert.equal(data.getPublicLessonName('死神單字Lv5 a'),'死神單字Lv5U1');
  assert.equal(data.getPublicLessonName('死神單字L5U13'),'死神單字Lv5U13');
  assert.equal(data.getPublicLessonName('死神單字L5U14'),'死神單字Lv5U14');
@@ -228,11 +229,12 @@ test('registered public lessons exist before import and a renamed title retains 
  assert.equal(data.getPublicLessonName('死神單字L5U19'),'死神單字Lv5U19');
  assert.equal(data.getPublicLessonName('死神單字L5U20'),'死神單字Lv5U20');
  assert.equal(data.getPublicLessonName('死神單字L5U21'),'死神單字Lv5U21');
+ assert.equal(data.getPublicLessonName('一字多義'),'一字多義');
  assert.equal(data.getPublicLessonName('死神單字L5U6'),'死神單字Lv5U6');
  assert.equal(data.getPublicLessonName('晟景Lv5U6'),'晟景Lv5U6');
  assert.equal(data.getPublicLessonName('constructor'),'constructor');
  const ids=data.getPublicLessonIds([{lessonIds:['死神單字Lv5 a','晟景Lv5U6']}]);ids.push('rogue');
- assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18','死神單字L5U19','死神單字L5U20','死神單字L5U21']);
+ assert.deepEqual(data.getPublicLessonIds([]),['死神單字Lv5 a','死神單字Lv5U2','死神單字Lv5U3','死神單字Lv5U4','死神單字Lv5U5','死神單字L5U10','死神單字L5U11','死神單字L5U12','死神單字L5U13','死神單字L5U14','死神單字L5U15','死神單字L5U16','死神單字L5U17','死神單字L5U18','死神單字L5U19','死神單字L5U20','死神單字L5U21','一字多義']);
 });
 test('series group existing lesson identities and legacy named private folders, separately from word membership', () => {
  const death = 'series:shishen-lv5', sheng = 'series:shengjing-lv5';
@@ -306,8 +308,8 @@ test('photo imports L5U10 and L5U11 retain complete spellings, grouped POS, and 
   }
  }
  assert.equal(assigned.size,82);
- assert.equal(words.length,936);
- assert.equal(words.reduce((sum,w)=>sum+w.lessonIds.length,0),1121);
+ assert.equal(words.length,959);
+ assert.equal(words.reduce((sum,w)=>sum+w.lessonIds.length,0),1150);
  assert.deepEqual(words.find(w=>w.english==='extension').meanings,[{partOfSpeech:'noun',definitions:['延期','延長','擴大']}]);
  assert.ok(words.find(w=>w.english==='glisten').meanings.some(g=>g.partOfSpeech==='verb'&&g.definitions.includes('發光')));
  for(const english of ['extinct','fascinate','fatigue','flip','fluency','format','foul','gasp','glare','gorgeous','grant','gravity','grim','grip','gut','haul','herb','herbal']){
@@ -350,4 +352,22 @@ test('L5U20 and L5U21 import 94 reviewed words, retain 28 shared identities and 
  assert.equal(all.filter(w=>w.lessonIds.includes('死神單字L5U20')).length,48);
  assert.equal(all.filter(w=>w.lessonIds.includes('死神單字L5U21')).length,46);
  for(const [english,meanings] of [["rival",[{"partOfSpeech":"noun","definitions":["對手","競爭者"]},{"partOfSpeech":"verb","definitions":["匹敵","與...競爭","與……匹敵"]},{"partOfSpeech":"adjective","definitions":["敵對的","競爭的"]}]],["sensation",[{"partOfSpeech":"noun","definitions":["感覺","轟動","感動"]}]],["shudder",[{"partOfSpeech":"verb","definitions":["寒顫","不寒而慄"]}]],["simmer",[{"partOfSpeech":"verb","definitions":["燉","內心充滿某種情緒"]}]],["smog",[{"partOfSpeech":"noun","definitions":["不好的霧"]}]],["snort",[{"partOfSpeech":"noun","definitions":["鼻息"]},{"partOfSpeech":"verb","definitions":["嗤之以鼻"]}]],["solely",[{"partOfSpeech":"adverb","definitions":["唯一地","單獨地","僅有地","只是"]}]]])assert.deepEqual(get(english).meanings,meanings,english);
+});
+
+
+test('polysemy folder imports exactly 29 confirmed spellings and preserves six existing identities',()=>{
+ const words=require('../data/words.json'),get=english=>words.find(w=>w.english===english);
+ const original=[{"id":"w_000197","english":"gravity","meanings":[{"partOfSpeech":"noun","definitions":["地心引力","嚴重性"]}],"lessonIds":["晟景Lv5U9","死神單字L5U11"],"isWrong":false},{"id":"w_000553","english":"exploit","meanings":[{"partOfSpeech":"verb","definitions":["剝削","開發","利用"]}],"lessonIds":["死神單字L5U10"],"isWrong":false},{"id":"w_000419","english":"acute","meanings":[{"partOfSpeech":"adjective","definitions":["敏銳的","急性的","嚴重的"]}],"lessonIds":["死神單字Lv5 a"],"isWrong":false},{"id":"w_000831","english":"radical","meanings":[{"partOfSpeech":"noun","definitions":["激進分子","部首"]},{"partOfSpeech":"adjective","definitions":["激進的","根本性的"]}],"lessonIds":["死神單字L5U18"],"isWrong":false},{"id":"w_000820","english":"provision","meanings":[{"partOfSpeech":"noun","definitions":["準備","供應","條款"]},{"partOfSpeech":"verb","definitions":["向...提供糧食"]}],"lessonIds":["死神單字L5U18"],"isWrong":false},{"id":"w_000308","english":"strain","meanings":[{"partOfSpeech":"noun","definitions":["緊張","負擔","壓力"]},{"partOfSpeech":"verb","definitions":["拉緊","盡全力"]}],"lessonIds":["晟景Lv5U11"],"isWrong":false}];
+ const source=[{"english":"discharge","meanings":[{"partOfSpeech":"verb","definitions":["排放","允許出院"]}]},{"english":"bearing","meanings":[{"partOfSpeech":"noun","definitions":["軸承","儀態","方位"]}]},{"english":"gravity","meanings":[{"partOfSpeech":"noun","definitions":["重力","嚴重性"]}]},{"english":"capacity","meanings":[{"partOfSpeech":"noun","definitions":["能力","可容納人數","容量","職位"]}]},{"english":"fashion","meanings":[{"partOfSpeech":"noun","definitions":["時尚","方法"]},{"partOfSpeech":"verb","definitions":["手工製作"]}]},{"english":"harbor","meanings":[{"partOfSpeech":"noun","definitions":["碼頭","港口"]},{"partOfSpeech":"verb","definitions":["懷有","心懷"]}]},{"english":"entertain","meanings":[{"partOfSpeech":"verb","definitions":["娛樂","抱持"]}]},{"english":"dismiss","meanings":[{"partOfSpeech":"verb","definitions":["解雇","駁回"]}]},{"english":"subscribe","meanings":[{"partOfSpeech":"verb","definitions":["訂閱","購股"]}]},{"english":"exploit","meanings":[{"partOfSpeech":"noun","definitions":["奇遇","事蹟"]},{"partOfSpeech":"verb","definitions":["剝削"]}]},{"english":"avenue","meanings":[{"partOfSpeech":"noun","definitions":["大道","方法"]}]},{"english":"channel","meanings":[{"partOfSpeech":"noun","definitions":["頻道","管道"]}]},{"english":"administer","meanings":[{"partOfSpeech":"verb","definitions":["管理","給予","施行"]}]},{"english":"command","meanings":[{"partOfSpeech":"noun","definitions":["命令","景色","精通"]},{"partOfSpeech":"verb","definitions":["命令","精通"]}]},{"english":"contract","meanings":[{"partOfSpeech":"noun","definitions":["合約"]},{"partOfSpeech":"verb","definitions":["感染"]}]},{"english":"acute","meanings":[{"partOfSpeech":"adjective","definitions":["嚴重的","劇烈的","敏銳的","靈敏的"]}]},{"english":"blunt","meanings":[{"partOfSpeech":"verb","definitions":["使情感減弱"]},{"partOfSpeech":"adjective","definitions":["鈍的","直率的"]}]},{"english":"delicate","meanings":[{"partOfSpeech":"adjective","definitions":["脆弱的","精細的","柔和的"]}]},{"english":"intimate","meanings":[{"partOfSpeech":"noun","definitions":["摯友"]},{"partOfSpeech":"verb","definitions":["暗示"]},{"partOfSpeech":"adjective","definitions":["親密的","對⋯有透徹的了解"]}]},{"english":"radical","meanings":[{"partOfSpeech":"adjective","definitions":["激進的","根本的","徹底的"]}]},{"english":"provision","meanings":[{"partOfSpeech":"noun","definitions":["提供","規定"]},{"partOfSpeech":"verb","definitions":["供給物資"]}]},{"english":"sanction","meanings":[{"partOfSpeech":"noun","definitions":["處罰","制裁"]},{"partOfSpeech":"verb","definitions":["批准","認可"]}]},{"english":"strain","meanings":[{"partOfSpeech":"noun","definitions":["張力","壓力","品種","個性特點","類型"]}]},{"english":"appetite","meanings":[{"partOfSpeech":"noun","definitions":["食慾","慾望"]}]},{"english":"graduate","meanings":[{"partOfSpeech":"noun","definitions":["畢業生"]},{"partOfSpeech":"verb","definitions":["畢業","晉升"]}]},{"english":"assume","meanings":[{"partOfSpeech":"verb","definitions":["假設","冒充","假裝"]}]},{"english":"remote","meanings":[{"partOfSpeech":"adjective","definitions":["遙遠的","微小的"]}]},{"english":"tentative","meanings":[{"partOfSpeech":"adjective","definitions":["試驗性的","試探性的","暫定的"]}]},{"english":"toll","meanings":[{"partOfSpeech":"noun","definitions":["傷亡人數","過路費","長途電話費"]}]}];
+ const imported=words.filter(w=>w.lessonIds.includes('一字多義'));
+ assert.equal(imported.length,29);
+ assert.deepEqual(imported.map(w=>w.english).sort(),source.map(w=>w.english).sort());
+ assert.equal(original.length,6);
+ for(const old of original){const w=get(old.english);assert.equal(w.id,old.id);assert.deepEqual(w.lessonIds,[...old.lessonIds,'一字多義']);assert.equal(w.isWrong,old.isWrong);for(const g of old.meanings)assert.deepEqual(w.meanings.find(h=>h.partOfSpeech===g.partOfSpeech).definitions.slice(0,g.definitions.length),g.definitions);}
+ for(const r of source){const w=get(r.english);for(const g of r.meanings)for(const d of g.definitions)assert.ok(w.meanings.find(h=>h.partOfSpeech===g.partOfSpeech).definitions.includes(d),r.english+': '+d);}
+ const fresh=imported.filter(w=>Number(w.id.slice(2))>=937);assert.equal(fresh.length,23);assert.deepEqual(fresh.map(w=>w.id).sort(),Array.from({length:23},(_,i)=>'w_'+String(937+i).padStart(6,'0')));
+ for(const w of fresh)assert.deepEqual(w.lessonIds,['一字多義']);
+ assert.equal(words.some(w=>w.english==='chnnel'),false);
+ assert.deepEqual(get('administer').meanings,[{partOfSpeech:'verb',definitions:['管理','給予','施行']}]);
+ assert.deepEqual(get('tentative').meanings,[{partOfSpeech:'adjective',definitions:['試驗性的','試探性的','暫定的']}]);
 });

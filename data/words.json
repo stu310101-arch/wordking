@@ -3748,13 +3748,15 @@
         "partOfSpeech": "noun",
         "definitions": [
           "地心引力",
-          "嚴重性"
+          "嚴重性",
+          "重力"
         ]
       }
     ],
     "lessonIds": [
       "晟景Lv5U9",
-      "死神單字L5U11"
+      "死神單字L5U11",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -5944,7 +5946,11 @@
         "definitions": [
           "緊張",
           "負擔",
-          "壓力"
+          "壓力",
+          "張力",
+          "品種",
+          "個性特點",
+          "類型"
         ]
       },
       {
@@ -5956,7 +5962,8 @@
       }
     ],
     "lessonIds": [
-      "晟景Lv5U11"
+      "晟景Lv5U11",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -8172,12 +8179,15 @@
         "definitions": [
           "敏銳的",
           "急性的",
-          "嚴重的"
+          "嚴重的",
+          "劇烈的",
+          "靈敏的"
         ]
       }
     ],
     "lessonIds": [
-      "死神單字Lv5 a"
+      "死神單字Lv5 a",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -10539,6 +10549,13 @@
     "english": "exploit",
     "meanings": [
       {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "奇遇",
+          "事蹟"
+        ]
+      },
+      {
         "partOfSpeech": "verb",
         "definitions": [
           "剝削",
@@ -10548,7 +10565,8 @@
       }
     ],
     "lessonIds": [
-      "死神單字L5U10"
+      "死神單字L5U10",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -15285,18 +15303,22 @@
         "definitions": [
           "準備",
           "供應",
-          "條款"
+          "條款",
+          "提供",
+          "規定"
         ]
       },
       {
         "partOfSpeech": "verb",
         "definitions": [
-          "向...提供糧食"
+          "向...提供糧食",
+          "供給物資"
         ]
       }
     ],
     "lessonIds": [
-      "死神單字L5U18"
+      "死神單字L5U18",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -15487,12 +15509,15 @@
         "partOfSpeech": "adjective",
         "definitions": [
           "激進的",
-          "根本性的"
+          "根本性的",
+          "根本的",
+          "徹底的"
         ]
       }
     ],
     "lessonIds": [
-      "死神單字L5U18"
+      "死神單字L5U18",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -17380,6 +17405,462 @@
     ],
     "lessonIds": [
       "死神單字L5U21"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000937",
+    "english": "discharge",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "排放",
+          "允許出院"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000938",
+    "english": "bearing",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "軸承",
+          "儀態",
+          "方位"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000939",
+    "english": "capacity",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "能力",
+          "可容納人數",
+          "容量",
+          "職位"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000940",
+    "english": "fashion",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "時尚",
+          "方法"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "手工製作"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000941",
+    "english": "harbor",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "碼頭",
+          "港口"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "懷有",
+          "心懷"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000942",
+    "english": "entertain",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "娛樂",
+          "抱持"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000943",
+    "english": "dismiss",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "解雇",
+          "駁回"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000944",
+    "english": "subscribe",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "訂閱",
+          "購股"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000945",
+    "english": "avenue",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "大道",
+          "方法"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000946",
+    "english": "channel",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "頻道",
+          "管道"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000947",
+    "english": "administer",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "管理",
+          "給予",
+          "施行"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000948",
+    "english": "command",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "命令",
+          "景色",
+          "精通"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "命令",
+          "精通"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000949",
+    "english": "contract",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "合約"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "感染"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000950",
+    "english": "blunt",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "使情感減弱"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "鈍的",
+          "直率的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000951",
+    "english": "delicate",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "脆弱的",
+          "精細的",
+          "柔和的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000952",
+    "english": "intimate",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "摯友"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "暗示"
+        ]
+      },
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "親密的",
+          "對⋯有透徹的了解"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000953",
+    "english": "sanction",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "處罰",
+          "制裁"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "批准",
+          "認可"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000954",
+    "english": "appetite",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "食慾",
+          "慾望"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000955",
+    "english": "graduate",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "畢業生"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "畢業",
+          "晉升"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000956",
+    "english": "assume",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "假設",
+          "冒充",
+          "假裝"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000957",
+    "english": "remote",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "遙遠的",
+          "微小的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000958",
+    "english": "tentative",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "試驗性的",
+          "試探性的",
+          "暫定的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_000959",
+    "english": "toll",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "傷亡人數",
+          "過路費",
+          "長途電話費"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
     ],
     "isWrong": false
   }

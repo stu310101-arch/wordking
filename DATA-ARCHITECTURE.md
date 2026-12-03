@@ -53,7 +53,7 @@ flowchart TD
 
 ## Canonical word
 
-公用庫現在有 **936 筆唯一英文、1121 個課程歸屬**。同一英文的大小寫變體視為同一 entity；`english.trim().toLowerCase()` 重複會被驗證拒絕。修改英文、中文或課程都不改 ID。
+公用庫現在有 **959 筆唯一英文、1150 個課程歸屬**。同一英文的大小寫變體視為同一 entity；`english.trim().toLowerCase()` 重複會被驗證拒絕。修改英文、中文或課程都不改 ID。
 
 ```json
 {
@@ -332,6 +332,10 @@ rules runner 使用 Java 21+ 與官方 Firestore Emulator；可透過 `WORDKING_
 `npm run preview` 在 loopback 4173 提供原始網站；`npm run preview:demo` 在 4175 使用原始網站資產，僅將 Firebase import 替換成瀏覽器內隔離 fixture。測試工具列提供 A / B / 訪客、故障與恢復網路。fixture 使用 sessionStorage，不會連真實 Google 帳號或 Firestore，頁面對外預覽也沒有私人帳號資料。伺服器白名單不公開 `.git`、設定、tests 或工作區其他檔案。
 
 桌面 1366×900 與手機 390×844 用真實瀏覽器驗證。Google OAuth 的正式登入 popup 與正式帳號的 migration 不在 fixture 測試的證明範圍；發布後須以授權測試帳號確認。詳細實測紀錄見 `tests/BROWSER-QA.md`。
+
+### 2026-12-03 一字多義匯入
+
+依兩張手寫照片，共 30 筆原稿詞條；重複的 administer 合併為同一字，合計 29 個不同英文。公用課程 ID、顯示名稱均為「一字多義」，新增 23 字（`w_000937`–`w_000959`），沿用 6 字（gravity、strain、acute、exploit、provision、radical）的既有 ID、義項、課程和 isWrong。使用者確認 gravity「重力」、channel 拼字、exploit 保留「奇遇」、command 保留「景色」、blunt「使情感減弱」、intimate「對⋯有透徹的了解」、tentative「試驗性的、試探性的、暫定的」。未改動 migration 凍結來源或個人 Firestore 資料。下一個未配發 ID：`w_000960`。
 
 ### 一字多義測驗
 
