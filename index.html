@@ -3,7 +3,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy"
           content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; img-src 'self' data:; media-src 'self' https://www.soundhelix.com; frame-src https://accounts.google.com https://wordking-434f7.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';">
     <meta name="referrer" content="no-referrer">
@@ -16,7 +16,7 @@
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
-    <link rel="stylesheet" href="./assets/pwa.css?v=20261206-practice-checkbox-2">
+    <link rel="stylesheet" href="./assets/pwa.css?v=20261206-practice-reselect-1">
 
     <style>
         #app-loading {
@@ -83,8 +83,8 @@
         }
     </style>
 
-    <link rel="stylesheet" href="./assets/tailwind.css?v=20261206-practice-checkbox-2">
-    <link rel="stylesheet" href="./assets/styles.css?v=20261206-practice-checkbox-2">
+    <link rel="stylesheet" href="./assets/tailwind.css?v=20261206-practice-reselect-1">
+    <link rel="stylesheet" href="./assets/styles.css?v=20261206-practice-reselect-1">
 </head>
 <body class="bg-gray-50 min-h-screen font-sans pb-24" aria-busy="true">
 
@@ -311,12 +311,15 @@
     <!-- 練習區設定 -->
     <div id="view-practice" class="hidden" hidden inert>
         <div class="space-y-4">
-            <h2 class="text-2xl font-bold text-center text-indigo-900 mt-4">特訓設定</h2>
+            <div class="flex items-center justify-between gap-2 mt-4">
+                <h2 class="text-2xl font-bold text-indigo-900">特訓設定</h2>
+                <button id="btn-practice-reselect" type="button" class="text-sm font-bold bg-indigo-100 text-indigo-700 rounded-lg px-3 py-2 flex-none" aria-label="重新選取：清空本次勾選及不入題設定">重新選取</button>
+            </div>
 
             <div class="bg-white p-6 rounded-2xl shadow-lg border">
                 <fieldset class="mb-6 min-w-0">
                     <legend class="block font-bold text-gray-700 mb-2 text-lg">📂 選擇練習範圍</legend>
-                    <p class="text-sm text-gray-600 mb-3">點擊資料夾查看單字，勾選想練習的資料夾，取消勾選不影響其他已勾選的資料夾。以已選數量確認出題範圍，重複單字只出一題。「不入題」可排除本次題目及選擇題選項。</p>
+                    <p class="text-sm text-gray-600 mb-3">點擊資料夾查看單字，勾選想練習的資料夾，取消勾選不影響其他已勾選的資料夾。以已選數量確認出題範圍，重複單字只出一題。「不入題」會同步排除所有資料夾中的相同單字，以及本次題目與選擇題選項。</p>
                     <nav id="practice-breadcrumb" aria-label="練習資料夾路徑" class="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-3 break-all"></nav>
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <button id="btn-practice-back" type="button" class="text-sm text-gray-600 bg-gray-100 rounded-lg px-3 py-2">← 上一層</button>
@@ -670,10 +673,10 @@
 </div>
 
 <!-- 共用資料合併規則與主程式 -->
-<script defer src="./assets/pwa.js?v=20261206-practice-checkbox-2"></script>
-<script src="./assets/word-data.js?v=20261206-practice-checkbox-2"></script>
-<script src="./assets/migration.js?v=20261206-practice-checkbox-2"></script>
-<script src="./assets/persistence.js?v=20261206-practice-checkbox-2"></script>
-<script type="module" src="./assets/app.js?v=20261206-practice-checkbox-2"></script>
+<script defer src="./assets/pwa.js?v=20261206-practice-reselect-1"></script>
+<script src="./assets/word-data.js?v=20261206-practice-reselect-1"></script>
+<script src="./assets/migration.js?v=20261206-practice-reselect-1"></script>
+<script src="./assets/persistence.js?v=20261206-practice-reselect-1"></script>
+<script type="module" src="./assets/app.js?v=20261206-practice-reselect-1"></script>
 </body>
 </html>

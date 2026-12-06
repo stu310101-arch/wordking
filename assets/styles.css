@@ -11,7 +11,7 @@ html, body {
             overflow-x: hidden;
             width: 100%;
             -webkit-text-size-adjust: 100%;
-            touch-action: manipulation;
+            touch-action: pan-x pan-y;
         }
 
         /* 單字卡高度固定 */
@@ -139,3 +139,12 @@ html, body {
             background-color: #eef2ff;
             box-shadow: inset 3px 0 0 #4f46e5;
         }
+
+/* Keep mobile text entry at a readable size to avoid automatic focus zoom. */
+@media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+    select, textarea { font-size: max(16px, 1em); }
+    #spelling-input { font-size: 1.875rem; }
+    /* Nested scroll containers can terminate the touch-action ancestor chain. */
+    .custom-scrollbar, .word-card-back, #search-suggestions { touch-action: pan-x pan-y; }
+}

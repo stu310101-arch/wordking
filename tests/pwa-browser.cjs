@@ -494,7 +494,9 @@ async function practiceTree(page) {
     'Only immediate child folders should appear at the root');
     await page.locator('#practice-select-all').check();
     assert.match(await page.locator('#selection-count').innerText(), new RegExp('已選 ' + tree.total + ' 個'));
-    await page.locator('#practice-select-all').uncheck();
+    await page.locator('#btn-practice-reselect').click();
+    assert.match(await page.locator('#selection-count').innerText(), /已選 0 個/);
+    assert.match(await page.locator('#practice-exclusion-count').innerText(), /不入題：0 個/);
     const open = async key => {
         const buttons = page.locator('.practice-folder-open');
         const index = await buttons.evaluateAll((nodes, target) =>
@@ -529,12 +531,19 @@ async function practiceTree(page) {
     await rootScopes.nth(parentIndex).uncheck();
     assert.match(await page.locator('#selection-count').innerText(),
         new RegExp('已選 ' + childCount + ' 個'), 'Removing the parent must retain the independently chosen descendant');
-    // A partly selected root is unchecked. Select it fully before clearing through the UI.
-    await page.locator('#practice-select-all').check();
-    await page.locator('#practice-select-all').uncheck();
+    await page.locator('#btn-practice-reselect').click();
     assert.match(await page.locator('#selection-count').innerText(), /已選 0 個/);
+    assert.match(await page.locator('#practice-exclusion-count').innerText(), /不入題：0 個/);
     for (const key of tree.route) await open(key);
     const firstWord = page.locator('.practice-checkbox').first();
+    await firstWord.check();
+    await page.locator('.practice-exclude-word').first().click();
+    assert.match(await page.locator('#practice-exclusion-count').innerText(), /不入題：1 個/);
+    await page.locator('#btn-practice-reselect').click();
+    assert.match(await page.locator('#selection-count').innerText(), /已選 0 個/);
+    assert.match(await page.locator('#practice-exclusion-count').innerText(), /不入題：0 個/);
+    assert.equal(await page.locator('#practice-folder-heading').innerText(), '全部資料夾');
+    for (const key of tree.route) await open(key);
     await firstWord.check();
     assert.match(await page.locator('#selection-count').innerText(), /已選 1 個/);
     await noHorizontalOverflow(page);

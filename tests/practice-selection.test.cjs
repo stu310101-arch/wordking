@@ -16,7 +16,7 @@ function setup() {
             return element;
         };
         document.createElement = tag => watch(makeElement(tag));
-        ['practice-select-all', 'btn-practice-exclude-review', 'btn-practice-back', 'btn-practice-clear-exclusions', 'btn-practice-exclude-scope', 'btn-practice-restore-scope']
+        ['practice-select-all', 'btn-practice-exclude-review', 'btn-practice-reselect', 'btn-practice-back', 'btn-practice-clear-exclusions', 'btn-practice-exclude-scope', 'btn-practice-restore-scope']
             .forEach(id => watch(document.getElementById(id)));
         const startButtons = ['spelling', 'choice-en-ch', 'choice-ch-en'].map(mode => {
             const button = watch(document.getElementById('start-' + mode));
@@ -417,4 +417,67 @@ test('whole-folder exclusions also block choice distractors and can be restored 
     }
     p.el('btn-practice-restore-scope').onclick();
     assert.equal(p.picks().length, 8);
+});
+
+test('reselect clears every selection and exclusion source, returns to root and keeps catalog intact', () => {
+    const p = setup();
+    p.scope(series);
+    p.scope(extra);
+    p.open(series);
+    p.scope(u12);
+    folderExclusionButton(p, u12).onclick();
+    p.open(u13);
+    p.word(3, true);
+    p.el('practice-word-selection').querySelectorAll('.practice-exclude-word')
+        .find(button => button.dataset.wordId === 'w_000003').onclick();
+    assert.ok(p.h.run('excludedPracticeWordIds.size') > 0);
+    assert.ok(p.h.run('selectedPracticeWordIds.size') > 0);
+    p.el('btn-practice-reselect').onclick();
+    assert.deepEqual(p.picks(), []);
+    assert.equal(p.h.run('currentPracticeFolder'), '');
+    for (const name of ['selectedPracticeWordIds','practiceScopeSelections','individuallySelectedPracticeWordIds',
+        'excludedPracticeWordIds','practiceScopeExclusions','individuallyExcludedPracticeWordIds']) {
+        assert.equal(p.h.run(name + '.size'), 0);
+    }
+    assert.equal(p.el('selection-count').innerText, '合計已選 0 個單字');
+    assert.equal(p.el('practice-exclusion-count').textContent, '本次不入題：0 個單字');
+    assert.equal(p.el('start-spelling').disabled, true);
+    assert.ok(p.children().includes(series));
+    p.all();
+    assert.equal(p.picks().length, 8);
+});
+
+test('review folder exclusions apply globally to shared Lv5 words, even before selecting the series', () => {
+    const p = setup();
+    const review = 'folder:review';
+    p.h.run(`applyUserData({snapshot: {...account,
+        userFolders: {...account.userFolders, review: {name: '死神單字複習'}},
+        userOverrides: {...account.userOverrides,
+            w_000001: {folderIds: ['review']},
+            w_000002: {folderIds: ['review']}}
+    }});renderPracticeOptions();`);
+    folderExclusionButton(p, review).onclick();
+    p.scope(series);
+    assert.deepEqual(p.picks(), ['word3', 'word7', 'word8']);
+    p.open(series);
+    p.open(u12);
+    assert.deepEqual(p.shown(), [['1', false], ['2', false]]);
+    assert.ok(p.el('practice-word-selection').querySelectorAll('.practice-checkbox').every(cb => cb.disabled));
+    p.back();
+    p.open(u13);
+    assert.deepEqual(p.shown(), [['2', false], ['3', true]]);
+    for (const mode of ['spelling','choice-en-ch','choice-ch-en']) {
+        p.el('start-' + mode).onclick();
+        assert.ok(!p.h.run("state.game.currentWords.some(w => ['word1','word2'].includes(w.english))"));
+        assert.ok(!p.h.run("state.game.currentChoiceOptions.some(w => ['word1','word2'].includes(w.english))"));
+    }
+    p.back(); p.back();
+    folderExclusionButton(p, review, true).onclick();
+    assert.deepEqual(p.picks(), ['word1','word2','word3','word7','word8']);
+    p.open(review);
+    p.el('practice-word-selection').querySelectorAll('.practice-exclude-word')
+        .find(button => button.dataset.wordId === 'w_000002').onclick();
+    p.back(); p.open(series); p.open(u13);
+    assert.deepEqual(p.shown(), [['2', false], ['3', true]]);
+    assert.ok(p.el('practice-word-selection').querySelectorAll('.practice-checkbox').find(cb => cb.dataset.wordId === 'w_000002').disabled);
 });

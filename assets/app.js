@@ -4118,6 +4118,11 @@ function bindStaticEvents() {
     document.getElementById('btn-create-folder')?.addEventListener('click', openNewFolderModal);
     document.getElementById('btn-finish-folder-edit')?.addEventListener('click', toggleEditMode);
 
+    document.getElementById('btn-practice-reselect')?.addEventListener('click', () => {
+        resetPracticeSelection();
+        renderPracticeOptions();
+        document.getElementById('practice-folder-heading').focus();
+    });
     document.getElementById('btn-practice-back')?.addEventListener('click', () => {
         openPracticeFolder(state.folderParents[currentPracticeFolder] || '');
     });
