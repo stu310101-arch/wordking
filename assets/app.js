@@ -2591,12 +2591,9 @@ function changePracticeScope(scope, checked) {
     } else if (key === 'all') {
         // Root "select all" also provides a genuine clear-all operation.
         clearPracticeSelectionSources();
-    } else if (practiceScopeSelections.has(key)) {
-        // Remove only this explicit selection, not another folder's words.
-        practiceScopeSelections.delete(key);
     } else {
-        // A scope without its own selection can still explicitly exclude its
-        // inherited/partially selected words.
+        // A checkbox controls effective word membership, not hidden selection
+        // sources. Removing a scope removes its words wherever they appear.
         for (const word of getPracticePool(new Set([key]))) {
             setPracticeWordChecked(word.id, false);
         }
@@ -2799,22 +2796,15 @@ function renderPracticeWordSelection() {
     updateSelectionCount();
 }
 
-function setPracticeCheckboxState(input, pool, scope = 'all') {
+function setPracticeCheckboxState(input, pool) {
     const eligible = pool.filter(word => !excludedPracticeWordIds.has(word.id));
     const count = eligible.filter(word => selectedPracticeWordIds.has(word.id)).length;
-    const explicit = scope === 'all' || practiceScopeSelections.has(scope);
-    // An inherited full selection is mixed rather than independently checked:
-    // one click can select this folder separately even when all words are covered.
-    input.checked = explicit && eligible.length > 0 && count === eligible.length;
-    input.indeterminate = count > 0 && !input.checked;
+    // Show only effective selection. Partial selection is conveyed by the count.
+    input.checked = eligible.length > 0 && count === eligible.length;
+    input.indeterminate = false;
     input.disabled = eligible.length === 0;
-    input.setAttribute('aria-checked', input.indeterminate ? 'mixed' : String(input.checked));
+    input.setAttribute('aria-checked', String(input.checked));
     return count;
-}
-
-function practiceCoverageNote(scope, count, total) {
-    return scope !== 'all' && total > 0 && count === total && !practiceScopeSelections.has(scope)
-        ? ' · 已由其他範圍涵蓋，可再勾選獨立保留' : '';
 }
 
 function updatePracticeExclusionControls(scope, pool, excludeButton, restoreButton) {
@@ -2837,23 +2827,23 @@ function updateSelectionCount() {
     document.getElementById('btn-practice-clear-exclusions').disabled = excludedCount === 0;
     const pool = getPracticePool();
     const localScope = currentPracticeFolder || 'all';
-    const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool, localScope);
+    const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool);
     const localExcluded = updatePracticeExclusionControls(localScope, pool,
         document.getElementById('btn-practice-exclude-scope'), document.getElementById('btn-practice-restore-scope'));
-    document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字${practiceCoverageNote(localScope, localCount, pool.length)}${practiceExclusionNote(localExcluded)}`;
+    document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字${practiceExclusionNote(localExcluded)}`;
     const container = document.getElementById('practice-scope');
     const details = container.querySelectorAll('.practice-folder-count');
     const excludeButtons = Array.from(container.querySelectorAll('.practice-exclude-scope'));
     const restoreButtons = Array.from(container.querySelectorAll('.practice-restore-scope'));
     container.querySelectorAll('.practice-scope-checkbox').forEach(input => {
         const words = getPracticePool(new Set([input.value]));
-        const selected = setPracticeCheckboxState(input, words, input.value);
+        const selected = setPracticeCheckboxState(input, words);
         const excluded = updatePracticeExclusionControls(input.value, words,
             excludeButtons.find(button => button.dataset.folderKey === input.value),
             restoreButtons.find(button => button.dataset.folderKey === input.value));
         const childCount = state.folderIds.filter(key => state.folderParents[key] === input.value).length;
         const detail = Array.from(details).find(node => node.dataset.folderKey === input.value);
-        if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字${practiceCoverageNote(input.value, selected, words.length)}${practiceExclusionNote(excluded)}`;
+        if (detail) detail.textContent = `${childCount ? `${childCount} 個子資料夾 · ` : ''}已選 ${selected} / ${words.length} 個單字${practiceExclusionNote(excluded)}`;
     });
     document.getElementById('btn-practice-exclude-review').disabled = !pool.some(word => word.isWrong && !excludedPracticeWordIds.has(word.id) && selectedPracticeWordIds.has(word.id));
     updatePracticeStartButtons(count);

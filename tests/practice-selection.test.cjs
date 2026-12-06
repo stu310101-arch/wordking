@@ -94,21 +94,27 @@ test('practice browses only immediate children and direct words, with breadcrumb
     assert.deepEqual(p.picks(), []);
 });
 
-test('subtree selection includes all descendants, shows mixed state and keeps separate folder selections', () => {
+test('subtree selection includes all descendants and displays only checked or unchecked', () => {
     const p = setup();
     p.scope(series);
     assert.deepEqual(p.picks(), ['word1', 'word2', 'word3', 'word7', 'word8']);
     assert.equal(p.scopeInput(series).checked, true);
     p.open(series);
     p.open(u12);
-    assert.equal(p.el('practice-select-all').checked, false);
-    assert.equal(p.el('practice-select-all').indeterminate, true, 'Inherited full selection can be independently selected');
+    assert.equal(p.el('practice-select-all').checked, true);
+    assert.equal(p.el('practice-select-all').indeterminate, false);
+    assert.equal(p.el('practice-select-all').getAttribute('aria-checked'), 'true');
     p.word(2, false);
-    assert.equal(p.el('practice-select-all').indeterminate, true);
-    assert.equal(p.el('practice-select-all').getAttribute('aria-checked'), 'mixed');
+    assert.equal(p.el('practice-select-all').checked, false);
+    assert.equal(p.el('practice-select-all').indeterminate, false);
+    assert.equal(p.el('practice-select-all').getAttribute('aria-checked'), 'false');
+    assert.match(p.el('practice-folder-summary').textContent, /已選 3 \/ 4 個單字/);
     p.back();
-    assert.equal(p.scopeInput(u12).indeterminate, true);
-    assert.equal(p.scopeInput(u13).indeterminate, true);
+    assert.equal(p.scopeInput(u12).checked, false);
+    assert.equal(p.scopeInput(u13).checked, false);
+    assert.equal(p.scopeInput(u12).indeterminate, false);
+    assert.equal(p.scopeInput(u13).indeterminate, false);
+    p.scope(u12);
     p.scope(u12, false);
     assert.deepEqual(p.picks(), ['word3']);
     p.scope(u12);
@@ -119,7 +125,8 @@ test('subtree selection includes all descendants, shows mixed state and keeps se
     assert.deepEqual(p.picks(), ['word1', 'word2', 'word3', 'word5', 'word7', 'word8']);
     assert.equal(p.el('selection-count').innerText, '合計已選 6 個單字');
     p.back();
-    assert.equal(p.el('practice-select-all').indeterminate, true);
+    assert.equal(p.el('practice-select-all').checked, false);
+    assert.equal(p.el('practice-select-all').indeterminate, false);
     p.all();
     assert.equal(p.picks().length, 8);
     p.all(false);
@@ -205,39 +212,46 @@ test('same-account refresh preserves valid picks, prunes hidden words, and accou
     assert.deepEqual(p.el('practice-breadcrumb').children.map(node => node.textContent), ['全部資料夾']);
 });
 
-test('selecting a covered child after its parent and removing the parent preserves the child', () => {
+test('root select-all checks inherited folders; unchecking a child updates all overlapping scopes', () => {
     const p = setup();
-    p.scope(series);
-    p.open(series);
-    const inherited = p.scopeInput(u12);
-    assert.equal(inherited.checked, false);
-    assert.equal(inherited.indeterminate, true);
-    assert.equal(inherited.getAttribute('aria-checked'), 'mixed');
-    p.scope(u12);
-    assert.equal(p.scopeInput(u12).checked, true);
-    p.back();
-    p.scope(series, false);
-    assert.deepEqual(p.picks(), ['word1', 'word2', 'word7', 'word8']);
+    p.all();
+    assert.equal(p.scopeInput(series).checked, true);
+    assert.equal(p.scopeInput(series).indeterminate, false);
     p.open(series);
     assert.equal(p.scopeInput(u12).checked, true);
+    assert.equal(p.scopeInput(u12).getAttribute('aria-checked'), 'true');
     p.scope(u12, false);
+    assert.deepEqual(p.picks(), ['word3', 'word4', 'word5', 'word6']);
+    assert.equal(p.scopeInput(u12).checked, false);
+    assert.equal(p.scopeInput(u13).checked, false);
+    assert.equal(p.scopeInput(u13).indeterminate, false);
+    p.scope(u12);
+    assert.equal(p.picks().length, 8);
+    assert.equal(p.scopeInput(u13).checked, true);
+    p.back();
+    assert.equal(p.el('practice-select-all').checked, true);
+    p.all(false);
     assert.deepEqual(p.picks(), []);
 });
 
-test('two separately selected overlapping lessons retain their shared word after either lesson is removed', () => {
-    for (const [remove, expected] of [[u12, ['word2', 'word3']], [u13, ['word1', 'word2', 'word7', 'word8']]]) {
+test('overlapping lesson selections deduplicate and unchecking a lesson removes its shared words everywhere', () => {
+    for (const [remove, expected] of [[u12, ['word3']], [u13, ['word1', 'word7', 'word8']]]) {
         const p = setup();
         p.open(series);
         p.scope(u12);
         p.scope(u13);
+        assert.equal(p.picks().length, 5);
         p.scope(remove, false);
         assert.deepEqual(p.picks(), expected);
+        assert.equal(p.scopeInput(remove).checked, false);
+        assert.equal(p.scopeInput(remove).indeterminate, false);
     }
 });
 
-test('a manually selected word is retained after its containing folder is removed', () => {
+test('unchecking a folder removes even individually selected words within it but preserves unrelated picks', () => {
     const p = setup();
     p.scope(series);
+    p.scope(extra);
     p.open(series);
     p.open(u12);
     p.word(2, false);
@@ -245,24 +259,26 @@ test('a manually selected word is retained after its containing folder is remove
     p.back();
     p.back();
     p.scope(series, false);
-    assert.deepEqual(p.picks(), ['word2']);
+    assert.deepEqual(p.picks(), ['word4', 'word5']);
     p.all();
     p.all(false);
     assert.deepEqual(p.picks(), []);
 });
 
-test('select-all in an inherited child makes an independent source and survives deselecting its parent', () => {
+test('inherited child select-all can be unchecked and rechecked without a hidden intermediate state', () => {
     const p = setup();
     p.scope(series);
     p.open(series);
     p.open(u12);
-    assert.equal(p.el('practice-select-all').indeterminate, true);
+    assert.equal(p.el('practice-select-all').checked, true);
+    assert.equal(p.el('practice-select-all').indeterminate, false);
+    assert.doesNotMatch(p.el('practice-folder-summary').textContent, /獨立保留|其他範圍涵蓋/);
+    p.all(false);
+    assert.deepEqual(p.picks(), ['word3']);
+    assert.equal(p.el('practice-select-all').checked, false);
     p.all();
     assert.equal(p.el('practice-select-all').checked, true);
-    p.back();
-    p.back();
-    p.scope(series, false);
-    assert.deepEqual(p.picks(), ['word1', 'word2', 'word7', 'word8']);
+    assert.deepEqual(p.picks(), ['word1', 'word2', 'word3', 'word7', 'word8']);
 });
 
 test('explicit no-question exclusion survives folder reselection, is global and never leaks into distractors', () => {
