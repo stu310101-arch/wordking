@@ -514,11 +514,12 @@ async function practiceTree(page) {
     assert.ok(inherited.total > 0);
     assert.equal(inherited.selected, inherited.total, 'Parent selection must include descendant words');
     const inheritedControl = page.locator('#practice-select-all');
-    assert.equal(await inheritedControl.isChecked(), true, 'A fully covered child is checked');
-    assert.equal(await inheritedControl.evaluate(input => input.indeterminate), false);
-    await inheritedControl.uncheck();
-    assert.equal(await inheritedControl.isChecked(), false);
-    assert.match(await page.locator('#practice-folder-summary').innerText(), /已選 0 \/ \d+ 個單字/);
+    assert.equal(await inheritedControl.isChecked(), false,
+        'A fully covered child remains independently selectable');
+    assert.equal(await inheritedControl.evaluate(input => input.indeterminate), false,
+        'There is no third visual state');
+    const localSummary = await page.locator('#practice-folder-summary').innerText();
+    const childCount = Number(localSummary.match(/\/ (\d+) 個單字/)[1]);
     await inheritedControl.check();
     await page.locator('#practice-breadcrumb button').first().click();
     const rootScopes = page.locator('.practice-scope-checkbox');
@@ -526,10 +527,9 @@ async function practiceTree(page) {
         nodes.findIndex(input => input.value === key), tree.route[0]);
     assert.ok(parentIndex >= 0);
     await rootScopes.nth(parentIndex).uncheck();
-    assert.match(await page.locator('#selection-count').innerText(), /已選 0 個/,
-        'Removing the parent removes its descendant words as well');
-    assert.equal(await page.locator('#practice-select-all').evaluate(input => input.indeterminate), false);
-    // A partly selected root is unchecked; selecting it fully before clearing is supported.
+    assert.match(await page.locator('#selection-count').innerText(),
+        new RegExp('已選 ' + childCount + ' 個'), 'Removing the parent must retain the independently chosen descendant');
+    // A partly selected root is unchecked. Select it fully before clearing through the UI.
     await page.locator('#practice-select-all').check();
     await page.locator('#practice-select-all').uncheck();
     assert.match(await page.locator('#selection-count').innerText(), /已選 0 個/);

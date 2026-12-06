@@ -2591,9 +2591,12 @@ function changePracticeScope(scope, checked) {
     } else if (key === 'all') {
         // Root "select all" also provides a genuine clear-all operation.
         clearPracticeSelectionSources();
+    } else if (practiceScopeSelections.has(key)) {
+        // Remove only this explicit selection, not another folder's words.
+        practiceScopeSelections.delete(key);
     } else {
-        // A checkbox controls effective word membership, not hidden selection
-        // sources. Removing a scope removes its words wherever they appear.
+        // A scope without its own selection can still explicitly exclude its
+        // inherited/partially selected words.
         for (const word of getPracticePool(new Set([key]))) {
             setPracticeWordChecked(word.id, false);
         }
@@ -2796,11 +2799,13 @@ function renderPracticeWordSelection() {
     updateSelectionCount();
 }
 
-function setPracticeCheckboxState(input, pool) {
+function setPracticeCheckboxState(input, pool, scope = 'all') {
     const eligible = pool.filter(word => !excludedPracticeWordIds.has(word.id));
     const count = eligible.filter(word => selectedPracticeWordIds.has(word.id)).length;
-    // Show only effective selection. Partial selection is conveyed by the count.
-    input.checked = eligible.length > 0 && count === eligible.length;
+    const explicit = scope === 'all' || practiceScopeSelections.has(scope);
+    // Preserve independently selectable scopes, but show only two visual states.
+    // The count conveys effective coverage, including words from other scopes.
+    input.checked = explicit && eligible.length > 0 && count === eligible.length;
     input.indeterminate = false;
     input.disabled = eligible.length === 0;
     input.setAttribute('aria-checked', String(input.checked));
@@ -2827,7 +2832,7 @@ function updateSelectionCount() {
     document.getElementById('btn-practice-clear-exclusions').disabled = excludedCount === 0;
     const pool = getPracticePool();
     const localScope = currentPracticeFolder || 'all';
-    const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool);
+    const localCount = setPracticeCheckboxState(document.getElementById('practice-select-all'), pool, localScope);
     const localExcluded = updatePracticeExclusionControls(localScope, pool,
         document.getElementById('btn-practice-exclude-scope'), document.getElementById('btn-practice-restore-scope'));
     document.getElementById('practice-folder-summary').textContent = `目前範圍已選 ${localCount} / ${pool.length} 個單字${practiceExclusionNote(localExcluded)}`;
@@ -2837,7 +2842,7 @@ function updateSelectionCount() {
     const restoreButtons = Array.from(container.querySelectorAll('.practice-restore-scope'));
     container.querySelectorAll('.practice-scope-checkbox').forEach(input => {
         const words = getPracticePool(new Set([input.value]));
-        const selected = setPracticeCheckboxState(input, words);
+        const selected = setPracticeCheckboxState(input, words, input.value);
         const excluded = updatePracticeExclusionControls(input.value, words,
             excludeButtons.find(button => button.dataset.folderKey === input.value),
             restoreButtons.find(button => button.dataset.folderKey === input.value));
