@@ -53,7 +53,7 @@ flowchart TD
 
 ## Canonical word
 
-公用庫現在有 **959 筆唯一英文、1150 個課程歸屬**。同一英文的大小寫變體視為同一 entity；`english.trim().toLowerCase()` 重複會被驗證拒絕。修改英文、中文或課程都不改 ID。
+公用庫現在有 **1023 筆唯一英文、1245 個課程歸屬**。同一英文的大小寫變體視為同一 entity；`english.trim().toLowerCase()` 重複會被驗證拒絕。修改英文、中文或課程都不改 ID。
 
 ```json
 {
@@ -176,6 +176,17 @@ flowchart TD
 | 死神單字L5U21（shudder～sponge） | 46 | 12 | 34 | `w_000903`–`w_000936` |
 
 使用者確認 rival「與……匹敵」、sensation「感動」、shudder「寒顫」、simmer「內心充滿某種情緒」、smog 保留「不好的霧」、snort「嗤之以鼻」、solely「僅有地」。28 筆舊單字保留原 ID、原有義項、課程與 isWrong，僅追加不重複義項。未改動 migration 凍結來源及個人 Firestore 資料。下一個未配發 ID：`w_000937`。
+
+### 2026-12-13 死神單字 L5U22、L5U23 匯入
+
+依兩頁手寫 PDF 匯入 95 詞。U22 左欄 25 詞、右欄 20 詞；U23 左右欄各 25 詞。課程 ID 延續 `死神單字L5Uxx`，顯示為 `死神單字Lv5Uxx`。
+
+| 課程 | 單字數 | 沿用舊 ID | 新增單字 | 新 ID 範圍 |
+| --- | ---: | ---: | ---: | --- |
+| 死神單字L5U22 | 45 | 16 | 29 | `w_000960`–`w_000988` |
+| 死神單字L5U23 | 50 | 15 | 35 | `w_000989`–`w_001023` |
+
+使用者確認 stake「下注」為動詞、strain「拉緊」、strand「縷、股」、substantially「相當多地」、substitution「替換」為名詞、swirl「眩暈」、tackle「與……交涉」、tart「果餡餅、點心塔」。31 筆舊字保留原 ID、原有義項、課程和 isWrong。未修改 migration 或個人 Firestore 資料。下一個未配發 ID：`w_001024`。
 
 ### 課程系列與私人階層
 

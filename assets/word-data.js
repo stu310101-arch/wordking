@@ -26,7 +26,9 @@
         '死神單字L5U19': '死神單字Lv5U19',
         '死神單字L5U20': '死神單字Lv5U20',
         '死神單字L5U21': '死神單字Lv5U21',
-        '一字多義': '一字多義'
+        '一字多義': '一字多義',
+        '死神單字L5U22': '死神單字Lv5U22',
+        '死神單字L5U23': '死神單字Lv5U23'
     });
     const PUBLIC_SERIES = Object.freeze({
         'series:shengjing-lv5': '晟景Lv5',
