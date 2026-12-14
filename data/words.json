@@ -8170,12 +8170,14 @@
         "definitions": [
           "承認",
           "公認",
-          "感謝"
+          "感謝",
+          "確認收到（信件）"
         ]
       }
     ],
     "lessonIds": [
-      "死神單字Lv5 a"
+      "死神單字Lv5 a",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -18229,7 +18231,8 @@
       }
     ],
     "lessonIds": [
-      "死神單字L5U22"
+      "死神單字L5U22",
+      "一字多義"
     ],
     "isWrong": false
   },
@@ -19106,6 +19109,148 @@
     ],
     "lessonIds": [
       "死神單字L5U23"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001024",
+    "english": "flat",
+    "meanings": [
+      {
+        "partOfSpeech": "adjective",
+        "definitions": [
+          "平坦的",
+          "扁平的",
+          "未發酵的"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001025",
+    "english": "volume",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "音量",
+          "容積",
+          "容量",
+          "卷",
+          "冊"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001026",
+    "english": "resource",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "資源"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "提供（資源、設備）"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001027",
+    "english": "appeal",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "申訴"
+        ]
+      },
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "呼籲",
+          "吸引"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001028",
+    "english": "strike",
+    "meanings": [
+      {
+        "partOfSpeech": "verb",
+        "definitions": [
+          "打擊",
+          "達成（協議）",
+          "罷工",
+          "使受折磨"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001029",
+    "english": "ground",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "場地",
+          "原因",
+          "理由"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
+    ],
+    "isWrong": false
+  },
+  {
+    "id": "w_001030",
+    "english": "note",
+    "meanings": [
+      {
+        "partOfSpeech": "noun",
+        "definitions": [
+          "筆記",
+          "便條紙",
+          "重要性",
+          "音符",
+          "語調",
+          "口吻",
+          "紙鈔"
+        ]
+      }
+    ],
+    "lessonIds": [
+      "一字多義"
     ],
     "isWrong": false
   }
